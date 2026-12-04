@@ -50,8 +50,18 @@ def gh(path):
     req = urllib.request.Request(API + path, headers={"Accept": "application/vnd.github+json"})
     if tok := os.environ.get("GITHUB_TOKEN"):
         req.add_header("Authorization", f"Bearer {tok}")
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return json.load(r)
+    # GitHub's API now and then answers 502/503/504 or times out; retry those a few times
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code < 500 or attempt == 3:
+                raise
+        except (urllib.error.URLError, TimeoutError):
+            if attempt == 3:
+                raise
+        time.sleep(5 * 2**attempt)
 
 
 def org_repos(org, max_age_days):
