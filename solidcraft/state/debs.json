@@ -1,18 +1,4 @@
 {
- "tangency-labs/solidcraft/releases/download/v0.48.0/solidcraft-0.48.0-linux-aarch64.deb": {
-  "control": "Package: solidcraft\nVersion: 0.48.0-1\nSection: graphics\nPriority: optional\nArchitecture: arm64\nMaintainer: SolidCraft contributors <https://github.com/bherbruck/solidcraft>\nInstalled-Size: 477830\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://docs.solidcraft.io/\nDescription: Open-source, independent parametric 3D CAD\n Sketches with a constraint solver, a parametric feature timeline, components and\n joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a\n headless command runner and MCP server for AI agents.",
-  "md5": "a8c7abcd1b99364e3942b0e25a03132b",
-  "sha1": "951e42e85f45c9cd514133e3337b3996d0565cf7",
-  "sha256": "5c02a7049612d2b42a590843cd3820dc2433cc0211c872d03dffcba5a3b36470",
-  "size": 205747246
- },
- "tangency-labs/solidcraft/releases/download/v0.48.0/solidcraft-0.48.0-linux-x86_64.deb": {
-  "control": "Package: solidcraft\nVersion: 0.48.0-1\nSection: graphics\nPriority: optional\nArchitecture: amd64\nMaintainer: SolidCraft contributors <https://github.com/bherbruck/solidcraft>\nInstalled-Size: 570268\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://docs.solidcraft.io/\nDescription: Open-source, independent parametric 3D CAD\n Sketches with a constraint solver, a parametric feature timeline, components and\n joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a\n headless command runner and MCP server for AI agents.",
-  "md5": "75358ea440e305664ac5dd2058cf9474",
-  "sha1": "6f3e36c5946b64d2e5818f4d38eeff9ef349c7e7",
-  "sha256": "ffb094989eccb4c0208c0342cf22cdb1e8cc19a51e22f863ada37ecbf1713af4",
-  "size": 220854172
- },
  "tangency-labs/solidcraft/releases/download/v0.48.1/solidcraft-0.48.1-linux-aarch64.deb": {
   "control": "Package: solidcraft\nVersion: 0.48.1-1\nSection: graphics\nPriority: optional\nArchitecture: arm64\nMaintainer: SolidCraft contributors <https://github.com/bherbruck/solidcraft>\nInstalled-Size: 477922\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://docs.solidcraft.io/\nDescription: Open-source, independent parametric 3D CAD\n Sketches with a constraint solver, a parametric feature timeline, components and\n joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a\n headless command runner and MCP server for AI agents.",
   "md5": "59c4efc400be63afdaf06662e5e1688e",
@@ -138,5 +124,19 @@
   "sha1": "d7e7077f83884facc5cc8b5675cc11dfb612550f",
   "sha256": "0ad876b46530fb06027b2ea50d2fb68e9bf1c6c09a399091bbbc374cfe540cf3",
   "size": 141409726
+ },
+ "tangency-labs/solidcraft/releases/download/v0.55.0/solidcraft-0.55.0-linux-aarch64.deb": {
+  "control": "Package: solidcraft\nVersion: 0.55.0-1\nSection: graphics\nPriority: optional\nArchitecture: arm64\nMaintainer: SolidCraft contributors <https://github.com/bherbruck/solidcraft>\nInstalled-Size: 373134\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://docs.solidcraft.io/\nDescription: Open-source, independent parametric 3D CAD\n Sketches with a constraint solver, a parametric feature timeline, components and\n joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a\n headless command runner and MCP server for AI agents.",
+  "md5": "dc3abd719957ac3c14e3434fa429ad56",
+  "sha1": "892655d0cf076994002848d4b1d9c8ca0f63b0e0",
+  "sha256": "ccd15eb468339dae4fe124abeaa187538ca17cf0c647dfa43044314c1b9a4d50",
+  "size": 130817694
+ },
+ "tangency-labs/solidcraft/releases/download/v0.55.0/solidcraft-0.55.0-linux-x86_64.deb": {
+  "control": "Package: solidcraft\nVersion: 0.55.0-1\nSection: graphics\nPriority: optional\nArchitecture: amd64\nMaintainer: SolidCraft contributors <https://github.com/bherbruck/solidcraft>\nInstalled-Size: 439754\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://docs.solidcraft.io/\nDescription: Open-source, independent parametric 3D CAD\n Sketches with a constraint solver, a parametric feature timeline, components and\n joints, sheet metal; STEP, IGES, 3MF, STL and OBJ. Includes solidcraft-cli, a\n headless command runner and MCP server for AI agents.",
+  "md5": "956f4057cee04c8877d0bf956eb22904",
+  "sha1": "db273c86f610424eb41bdcaa67c0af1153f66b55",
+  "sha256": "e96405c44c2b00ad2c9acc66ef85d0610e53a9ad1c1a2b4926fc63c2c889d1c0",
+  "size": 151991326
  }
 }
