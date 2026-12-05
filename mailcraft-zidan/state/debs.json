@@ -1,25 +1,4 @@
 {
- "ZIDAN44/mailcraft/releases/download/v0.40.0/mailcraft-0.40.0-linux-aarch64.deb": {
-  "control": "Package: mailcraft\nVersion: 0.40.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 137827\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
-  "md5": "74250127b15931c6166a94835a1d17dd",
-  "sha1": "7795829b913b7c334a754ad755d3dddadd649808",
-  "sha256": "ca4fa7021eaf8dba0992f56bfeb4784d035978c3259d57432d4dc5374a5f5b08",
-  "size": 71956252
- },
- "ZIDAN44/mailcraft/releases/download/v0.40.0/mailcraft-0.40.0-linux-riscv64.deb": {
-  "control": "Package: mailcraft\nVersion: 0.40.0-1\nSection: mail\nPriority: optional\nArchitecture: riscv64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 135475\nDepends: libc6 (>= 2.39), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
-  "md5": "3af191123112c86595ab4a06e5971b77",
-  "sha1": "d924e5083c07fa7c69e23332f10d12090cbb133a",
-  "sha256": "80b3d537c710cd6eac7b4085cae6cb8276b1dae6300f1b05092ecf05cffc8806",
-  "size": 73157736
- },
- "ZIDAN44/mailcraft/releases/download/v0.40.0/mailcraft-0.40.0-linux-x86_64.deb": {
-  "control": "Package: mailcraft\nVersion: 0.40.0-1\nSection: mail\nPriority: optional\nArchitecture: amd64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 151213\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
-  "md5": "e650962b50313e0e1d4f1c4c76818af5",
-  "sha1": "5eb7d03981042c5b18f99e8f5f47880473b2ce36",
-  "sha256": "26fba54bea19bea056a3acb571d629c1d3e229bc56e3d65d0bdd92b9bceb26eb",
-  "size": 74585510
- },
  "ZIDAN44/mailcraft/releases/download/v0.41.0/mailcraft-0.41.0-linux-aarch64.deb": {
   "control": "Package: mailcraft\nVersion: 0.41.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 141681\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
   "md5": "54d6dd3a6a1b399e72d258e46dc84e8f",
@@ -103,5 +82,26 @@
   "sha1": "d52804cf28b915f04874ba944e106fb024c735ff",
   "sha256": "e3e7a60455ce8ec233c9c695c2827ebcf68c1b2392ba6e9579bf6d149d439ac3",
   "size": 84169826
+ },
+ "ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-aarch64.deb": {
+  "control": "Package: mailcraft\nVersion: 0.45.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 158336\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
+  "md5": "0252b93dc3f1f8c18829217b3ebc66f3",
+  "sha1": "187f6ad3c01e4780d3525416a0a58aef18468b39",
+  "sha256": "da30f0d23303dc7e4d3fa9f6e5b5b9ab5b00f98831dd93240ab826204faa9d8d",
+  "size": 81450186
+ },
+ "ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-riscv64.deb": {
+  "control": "Package: mailcraft\nVersion: 0.45.0-1\nSection: mail\nPriority: optional\nArchitecture: riscv64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 155544\nDepends: libc6 (>= 2.39), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
+  "md5": "b72ad0c797d1cff71e18764baecd5138",
+  "sha1": "5fa844fbcd37f98b8406e6a6763efdb954b9e8b2",
+  "sha256": "03f8a45116ced131e8faa842c859eac460bf783a4603955b3b0d4f4120d90841",
+  "size": 82839126
+ },
+ "ZIDAN44/mailcraft/releases/download/v0.45.0/mailcraft-0.45.0-linux-x86_64.deb": {
+  "control": "Package: mailcraft\nVersion: 0.45.0-1\nSection: mail\nPriority: optional\nArchitecture: amd64\nMaintainer: Zinadin Zidan <zidan.roking@gmail.com>\nInstalled-Size: 174757\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxkbcommon-x11-0, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, gnome-keyring | kwalletmanager | keepassxc, xdg-utils\nHomepage: https://github.com/ZIDAN44/mailcraft\nDescription: Open-source, local-first email client with the familiar three-pane mail\n workflow over IMAP and SMTP: several accounts and a unified inbox, a\n date-grouped message list, reading pane, conversations, offline cache and\n search, drafts, attachments; passwords in the system keyring.\n Includes mailcraft-cli, a command-line client and command runner.",
+  "md5": "7d748342a14c82ea26d77e70ff344a89",
+  "sha1": "1fe58c32d3dc7cec4793915452866391e5c39dcd",
+  "sha256": "85c6d08662c8b4fb9f5729f663d56949b6d1ece89c39d80288ce0496afe1e358",
+  "size": 84538234
  }
 }
