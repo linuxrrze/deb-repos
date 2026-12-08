@@ -209,27 +209,6 @@
   "sha256": "642805540e9ba9bc92aea901e7020c0f30e0843752327f41af160c5dc79b1eba",
   "size": 92923668
  },
- "storytold/craft-anything/releases/download/v0.3.0/craft-anything-0.3.0-linux-aarch64.deb": {
-  "control": "Package: craft-anything\nVersion: 0.3.0-1\nSection: devel\nPriority: optional\nArchitecture: arm64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 115592\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
-  "md5": "69256279a0486cc25a3cadb41fcbd64a",
-  "sha1": "020171ce2ce9dad4e22e621f3c643007b9bc1231",
-  "sha256": "950ab82415209880e2d5c69462b2774d5d9e97ae531626635893321b0496f91d",
-  "size": 65663490
- },
- "storytold/craft-anything/releases/download/v0.3.0/craft-anything-0.3.0-linux-riscv64.deb": {
-  "control": "Package: craft-anything\nVersion: 0.3.0-1\nSection: devel\nPriority: optional\nArchitecture: riscv64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 114575\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
-  "md5": "b90c0d3a22480edd5491be2f742dc08c",
-  "sha1": "6a2f00c467d9b9d8dd037f973e0f7fe59869e712",
-  "sha256": "ea6320cf2a9f40a2d375812ad1ab4d91b90b7a5bd03cc3cac04e23161d40fd01",
-  "size": 66445052
- },
- "storytold/craft-anything/releases/download/v0.3.0/craft-anything-0.3.0-linux-x86_64.deb": {
-  "control": "Package: craft-anything\nVersion: 0.3.0-1\nSection: devel\nPriority: optional\nArchitecture: amd64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 128133\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
-  "md5": "06b71bb64e03c2292924b240d2a414e7",
-  "sha1": "37b4e4699deff745000fe465bd1a467cb4a6eeb0",
-  "sha256": "b0334b6105e936a9d5abb786ff4e3a8661ae0298f4d3564e09f1667bd984870d",
-  "size": 67638704
- },
  "storytold/craft-anything/releases/download/v0.4.0/craft-anything-0.4.0-linux-aarch64.deb": {
   "control": "Package: craft-anything\nVersion: 0.4.0-1\nSection: devel\nPriority: optional\nArchitecture: arm64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 118879\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
   "md5": "c1ed80a0ae8917903b5a5a5b34b5688c",
@@ -313,6 +292,27 @@
   "sha1": "31e4b9066b15cd2d1a071a1938f21528fbc199db",
   "sha256": "b9a4795a7c294bd266ad7e53d53d6f6761ac3d0207ee82d37b3c578463be8e4b",
   "size": 71411420
+ },
+ "storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-linux-aarch64.deb": {
+  "control": "Package: craft-anything\nVersion: 0.7.0-1\nSection: devel\nPriority: optional\nArchitecture: arm64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 129340\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
+  "md5": "6d1be12f58adaead6a70f3be3b6990fd",
+  "sha1": "185802e857f9bf34f12077ee6ff743da103ead90",
+  "sha256": "28864e0ac46119ac9840aa0023dca4cffa911192df0f6feb47ae208df3460262",
+  "size": 72588450
+ },
+ "storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-linux-riscv64.deb": {
+  "control": "Package: craft-anything\nVersion: 0.7.0-1\nSection: devel\nPriority: optional\nArchitecture: riscv64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 128099\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
+  "md5": "a7ac2318947150f21ab439177a340906",
+  "sha1": "b2f8114d755af2919b70aa7cd96d57cf964dfc8a",
+  "sha256": "9cc44a8815266cd08deb5d16ac14199beb09ab833370da2d957de675097daccc",
+  "size": 73431830
+ },
+ "storytold/craft-anything/releases/download/v0.7.0/craft-anything-0.7.0-linux-x86_64.deb": {
+  "control": "Package: craft-anything\nVersion: 0.7.0-1\nSection: devel\nPriority: optional\nArchitecture: amd64\nMaintainer: Craft Anything maintainers <craft-anything@storyteller.ai>\nInstalled-Size: 145186\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://getartcraft.com/apps/craft-anything\nDescription: Find out how any software works, then craft your own.\n Evidence-backed answers about programs, apps, files, websites and phones\n (executables, archives, web bundles, Android packages, WebAssembly), from a\n native desktop app, a CLI and an MCP server.",
+  "md5": "389f0ea28b9ad832180c2843ed2021d1",
+  "sha1": "1b6122a7190ccd6a91208edd13aeef72afffaee2",
+  "sha256": "565658dd814e51b342c93af69190a303e72fe0941de11125b4614a39edeab4a6",
+  "size": 75222834
  },
  "storytold/craft-launcher/releases/download/v0.20.3/artcraft-launcher-0.20.3-linux-aarch64.deb": {
   "control": "Package: artcraft-launcher\nVersion: 0.20.3-1\nSection: utils\nPriority: optional\nArchitecture: arm64\nMaintainer: ArtCraft Launcher maintainers <craft-launcher@storyteller.ai>\nInstalled-Size: 34186\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libvulkan1 | libegl1\nRecommends: mesa-vulkan-drivers, libegl-mesa0, xdg-desktop-portal\nHomepage: https://github.com/storytold/craft-launcher\nDescription: Install, update and launch the Craft App Suite.\n ArtCraft Launcher lists PhotoCraft, LightCraft, FilmCraft, DesignCraft,\n VectorCraft, PdfCraft, EffectCraft, WordCraft, DeckCraft, GridCraft, CADCraft,\n SoundCraft and FigCraft, installs the right build for this computer and keeps\n them up to date from GitHub releases. It can live in the system tray.",
