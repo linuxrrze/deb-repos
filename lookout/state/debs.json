@@ -1,11 +1,4 @@
 {
- "gavindi/lookout/releases/download/0.9.231/lookout_0.9.231-1_amd64.deb": {
-  "control": "Package: lookout\nVersion: 0.9.231-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 35447\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nDescription: Native GNOME mail client built on GNOME Online Accounts",
-  "md5": "d97df0d964b93fe26f5b419ab0a575ef",
-  "sha1": "11a9a50c74b461e7da04cd39691b3e16e1d849b0",
-  "sha256": "1690f5deceab4ac572f3ce1d29c64417e5b161d94be0eda61e067745688aa73e",
-  "size": 10565420
- },
  "gavindi/lookout/releases/download/0.9.241/lookout_0.9.241-1_amd64.deb": {
   "control": "Package: lookout\nVersion: 0.9.241-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 36427\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nDescription: Native GNOME mail client built on GNOME Online Accounts",
   "md5": "9a7eb954c50eaa5294864ca08734681b",
@@ -33,5 +26,12 @@
   "sha1": "3966f8eb6bdcbf181ec318ead03c70913d1dccd4",
   "sha256": "fa750d01f45c87ef6bb14c6d55ac80c6aec2d4f095b1ccf7dd50d88243b2e73c",
   "size": 12012912
+ },
+ "gavindi/lookout/releases/download/0.9.323/lookout_0.9.323-1_amd64.deb": {
+  "control": "Package: lookout\nVersion: 0.9.323-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 41273\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nRecommends: evolution-data-server\nDescription: Native GNOME mail client built on GNOME Online Accounts",
+  "md5": "9731c89cf0de2dc865e79e684000ec52",
+  "sha1": "6e6bafa0aa3155334c1bd1d2c3570e127e9b2857",
+  "sha256": "77fcdd6f249c7ead50822a8bc347faa5c7b8b8455213499c1e8172b10d2ca4ae",
+  "size": 12002508
  }
 }
