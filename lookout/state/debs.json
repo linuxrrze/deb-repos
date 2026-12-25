@@ -1,11 +1,4 @@
 {
- "gavindi/lookout/releases/download/0.9.241/lookout_0.9.241-1_amd64.deb": {
-  "control": "Package: lookout\nVersion: 0.9.241-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 36427\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nDescription: Native GNOME mail client built on GNOME Online Accounts",
-  "md5": "9a7eb954c50eaa5294864ca08734681b",
-  "sha1": "35de861c8efba1a74c8fbe9a51214c56c56d18ee",
-  "sha256": "eb624c8a34fee27c1eba204cdbdea3e8d69c0952144dd94a05674191955bc923",
-  "size": 10845376
- },
  "gavindi/lookout/releases/download/0.9.291/lookout_0.9.291-1_amd64.deb": {
   "control": "Package: lookout\nVersion: 0.9.291-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 39971\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nRecommends: evolution-data-server\nDescription: Native GNOME mail client built on GNOME Online Accounts",
   "md5": "726a164b28d072c4d5477c42286cadd0",
@@ -33,5 +26,12 @@
   "sha1": "6e6bafa0aa3155334c1bd1d2c3570e127e9b2857",
   "sha256": "77fcdd6f249c7ead50822a8bc347faa5c7b8b8455213499c1e8172b10d2ca4ae",
   "size": 12002508
+ },
+ "gavindi/lookout/releases/download/0.9.331/lookout_0.9.331-1_amd64.deb": {
+  "control": "Package: lookout\nVersion: 0.9.331-1\nArchitecture: amd64\nHomepage: https://lookout-mail.com/\nSection: mail\nPriority: optional\nMaintainer: Gavin Graham <gavindi@users.noreply.github.com>\nInstalled-Size: 41869\nDepends: libadwaita-1-0 (>= 1.5), libglib2.0-0, libgtk-4-1 (>= 4.14), libwebkitgtk-6.0-4\nRecommends: evolution-data-server, libpoppler-glib8t64 | libpoppler-glib8\nSuggests: libreoffice-core\nDescription: Native GNOME mail client built on GNOME Online Accounts",
+  "md5": "7daaafd17273ce632ff7d28ee943ae27",
+  "sha1": "13243c60366cfc6350113505b8f64f1b7720dcca",
+  "sha256": "4bd672a5e63a5d085cecf231f53a5c70d0b613400ffbcdd5cf89f990ea49ba6a",
+  "size": 12143280
  }
 }
