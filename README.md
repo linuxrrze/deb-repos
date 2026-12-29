@@ -1,6 +1,6 @@
 # deb-repos
 
-Unofficial APT repositories for software that ships `.deb` files but has no APT repository of its own:
+APT repositories for software that publishes `.deb` files, mostly projects that have no APT repository of their own:
 
 | Repository   | Packages                                                     | Architectures          | .deb files served from |
 |--------------|--------------------------------------------------------------|------------------------|------------------------|
