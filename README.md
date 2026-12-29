@@ -6,9 +6,7 @@ APT repositories for software that publishes `.deb` files:
 |--------------|--------------------------------------------------------------|------------------------|------------------------|
 | `zoom`       | the [Zoom](https://zoom.us) desktop client (`zoom`)          | amd64                  | `cdn.zoom.us`          |
 | `solidcraft` | [SolidCraft](https://github.com/tangency-labs/solidcraft), parametric 3D CAD (`solidcraft`) | amd64, arm64 | its GitHub releases |
-| `lookout`    | [Lookout](https://github.com/gavindi/lookout), a GNOME mail, calendar and contacts client (`lookout`) | amd64 | its GitHub releases |
 | `mailcraft`  | [MailCraft](https://github.com/UCSLabs/mailcraft), mail, calendar and contacts for Microsoft 365, Outlook.com and IMAP (`mailcraft`) | amd64, arm64 | its GitHub releases |
-| `mailcraft-zidan` | [MailCraft](https://github.com/ZIDAN44/mailcraft) by ZIDAN44, a different local-first IMAP/SMTP mail client of the same name (`mailcraft`) | amd64, arm64, riscv64 | its GitHub releases |
 | `pkcs-manager` | [PKCS#11 Manager](https://github.com/linuxrrze/pkcs-manager), a graphical manager for certificates and keys on PKCS#11 tokens and HSMs (`pkcs11-manager`) | amd64, arm64 | its GitHub releases |
 | `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI) | amd64, arm64 | its GitHub releases |
 | `fast-rdp-server` | [fast-rdp-server](https://github.com/linuxrrze/fast-rdp-server), a multi-user RDP terminal server (`fastrdp-server`, `fastrdp-webgate` and their parts) for Debian 13 and Ubuntu 26.04 | amd64 | its GitHub releases |
@@ -20,21 +18,24 @@ The `.deb` files are **not** copied: apt downloads them directly from where the 
 All repositories are signed with the same key.
 
 > [!NOTE]
-> `mailcraft` and `mailcraft-zidan` are two unrelated programs that both install a package called `mailcraft`.
-> Add only one of the two repositories: with both, apt installs whichever has the higher version number
-> (currently ZIDAN44's).
->
-> On November 27, 2026, `mailcraft` briefly mirrored ZIDAN44's MailCraft instead of
-> [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft) (formerly UCS-Care-Group/mailcraft); that one is now
-> `mailcraft-zidan`. If `apt upgrade` replaced your MailCraft with ZIDAN44's 0.38 or later during that time,
-> apt won't go back to the lower UCSLabs version by itself:
+> `lookout` ([gavindi/lookout](https://github.com/gavindi/lookout)) and `mailcraft-zidan`
+> ([ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)) are no longer mirrored here. If you used one of them,
+> remove its source, otherwise `apt update` reports an error. The installed program stays, but gets no more updates
+> from here:
 >
 > ```sh
-> apt list -a mailcraft                                  # pick the newest UCSLabs version, e.g. 0.15.0-1
-> sudo apt install --allow-downgrades mailcraft=0.15.0-1
+> sudo rm /etc/apt/sources.list.d/lookout.sources            # or mailcraft-zidan.sources
+> sudo apt update
 > ```
 >
-> If you want to keep ZIDAN44's MailCraft, replace the `mailcraft` repository with `mailcraft-zidan`.
+> `mailcraft` is [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft), a different program than ZIDAN44's, but
+> its package has the same name and lower version numbers. If you have ZIDAN44's installed (from `mailcraft-zidan`, or
+> from `mailcraft`, which briefly mirrored it on November 27, 2026), apt won't switch to the UCSLabs one by itself:
+>
+> ```sh
+> apt list -a mailcraft                                  # pick the newest UCSLabs version, e.g. 0.19.0-1
+> sudo apt install --allow-downgrades mailcraft=0.19.0-1
+> ```
 
 > [!NOTE]
 > The storytold / ArtCraft "Craft" apps used to be mirrored here as `storytold`. Their official APT repository
@@ -65,8 +66,8 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
-Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `lookout`, `mailcraft`,
-`mailcraft-zidan`, `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan` or `audio-transcribe`:
+Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `mailcraft`,
+`pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan` or `audio-transcribe`:
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -88,8 +89,7 @@ Then install:
 sudo apt update
 sudo apt install zoom                                # zoom
 sudo apt install solidcraft                          # solidcraft
-sudo apt install lookout                             # lookout
-sudo apt install mailcraft                           # mailcraft or mailcraft-zidan
+sudo apt install mailcraft                           # mailcraft
 sudo apt install pkcs11-manager                      # pkcs-manager (Debian 13, Ubuntu 24.04 or newer)
 sudo apt install zspace                              # zfs-space, or zspace-gui for the desktop GUI
 sudo apt install fastrdp-server                      # fast-rdp-server
@@ -99,7 +99,7 @@ sudo apt install transcribe                          # audio-transcribe
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
 unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are `zoom-ubuntu-repo`,
-`solidcraft-mirror`, `lookout-mirror`, `mailcraft-mirror`, `mailcraft-zidan-mirror`,
+`solidcraft-mirror`, `mailcraft-mirror`,
 `pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror` and
 `audio-transcribe-mirror`.
 
@@ -115,9 +115,7 @@ sudo apt-mark hold solidcraft            # keep it from being upgraded (undo wit
 
 - `zoom`: the 10 newest Zoom versions when the repository started, plus every release since.
 - `solidcraft`: the last 10 versions.
-- `lookout`: the last 5 versions.
 - `mailcraft`: the last 5 versions.
-- `mailcraft-zidan`: the last 5 versions.
 - `pkcs-manager`: the last 5 versions.
 - `zfs-space`: the last 5 versions.
 - `fast-rdp-server`: the last 5 versions of each package.
@@ -139,10 +137,8 @@ sudo apt update
 github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub Pages: linuxrrze.github.io/deb-repos/
   zoom/  stanzas, versions.txt  ──▶  zoom/scripts/add-new-versions.sh ──▶   deb-repos.asc
   solidcraft/state/debs.json         github-apt-mirror.py (solidcraft)      zoom/        mirrors.txt, dists/stable/...
-  lookout/state/debs.json            github-apt-mirror.py (lookout)         solidcraft/  mirrors.txt, dists/stable/...
-  mailcraft/state/debs.json          github-apt-mirror.py (mailcraft)       lookout/     mirrors.txt, dists/stable/...
-  mailcraft-zidan/state/debs.json    github-apt-mirror.py (mailcraft-zidan) mailcraft/   mirrors.txt, dists/stable/...
-  pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    mailcraft-zidan/ mirrors.txt, dists/stable/...
+  mailcraft/state/debs.json          github-apt-mirror.py (mailcraft)       solidcraft/  mirrors.txt, dists/stable/...
+  pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    mailcraft/   mirrors.txt, dists/stable/...
   zfs-space/state/debs.json          github-apt-mirror.py (zfs-space)       pkcs-manager/ mirrors.txt, dists/stable/...
   fast-rdp-server/state-*/debs.json  github-apt-mirror.py (fast-rdp-server) zfs-space/   mirrors.txt, dists/stable/...
   slim-scan/state/debs.json          github-apt-mirror.py (slim-scan)       fast-rdp-server/ mirrors.txt, dists/{trixie,resolute}/...
@@ -184,10 +180,8 @@ The release file names (`app-1.0-linux-<arch>.deb`, or Debian style `app_1.0_<ar
 
 `solidcraft` is indexed with
 `--org tangency-labs --repos solidcraft --releases 10`, because SolidCraft publishes several releases a day and
-only looking at the latest one every 3 hours could miss some. `lookout` uses
-`--org gavindi --repos lookout --releases 5 --keep 5`, `mailcraft`
-`--org UCSLabs --repos mailcraft --releases 5 --keep 5` and `mailcraft-zidan`
-`--org ZIDAN44 --repos mailcraft --name mailcraft-zidan --releases 5 --keep 5`.
+only looking at the latest one every 3 hours could miss some. `mailcraft` uses
+`--org UCSLabs --repos mailcraft --releases 5 --keep 5`.
 
 `pkcs-manager` uses `--org linuxrrze --repos pkcs-manager --releases 5 --keep 5 --assets '\.deb13_'`: its releases
 have one build for Debian 13 and one for Ubuntu 26.04. Only the Debian one is indexed, as it runs on both; the
@@ -276,10 +270,10 @@ FPR=$(sudo -u aptmirror env GNUPGHOME=/var/lib/aptmirror/gnupg \
   gpg --list-keys --with-colons | awk -F: '/^fpr/{print $10; exit}')
 
 # One settings file per repository
-sudo install -d -o aptmirror -g aptmirror /srv/apt/solidcraft /srv/apt/lookout
-sudo tee /etc/default/github-apt-mirror-lookout <<EOF
+sudo install -d -o aptmirror -g aptmirror /srv/apt/solidcraft /srv/apt/mailcraft
+sudo tee /etc/default/github-apt-mirror-mailcraft <<EOF
 SIGNING_KEY=$FPR
-MIRROR_ARGS=--org gavindi --repos lookout --name lookout --arch amd64 --keep 2
+MIRROR_ARGS=--org UCSLabs --repos mailcraft --name mailcraft --arch amd64 --keep 2
 #GITHUB_TOKEN=github_pat_...
 EOF
 sudo tee /etc/default/github-apt-mirror-solidcraft <<EOF
@@ -293,7 +287,7 @@ sudo cp deploy/github-apt-mirror@.{service,timer} /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl start github-apt-mirror@solidcraft.service   # first sync, can take a while
 journalctl -u github-apt-mirror@solidcraft -e
-sudo systemctl enable --now github-apt-mirror@solidcraft.timer github-apt-mirror@lookout.timer  # hourly
+sudo systemctl enable --now github-apt-mirror@solidcraft.timer github-apt-mirror@mailcraft.timer  # hourly
 
 sudo cp deploy/nginx-apt.conf /etc/nginx/sites-available/apt   # edit server_name / TLS
 sudo ln -s ../sites-available/apt /etc/nginx/sites-enabled/ && sudo systemctl reload nginx
@@ -322,7 +316,7 @@ Signed-By: /usr/share/keyrings/solidcraft-archive-keyring.gpg
 EOF
 ```
 
-(and the same with `lookout` instead of `solidcraft`).
+(and the same with `mailcraft` instead of `solidcraft`).
 
 ## Zoom
 
@@ -335,7 +329,6 @@ See [zoom/README.md](zoom/README.md#self-hosted-repository).
   repository.
 - The SolidCraft and MailCraft packages' `Depends` fields target recent distros (e.g. `libc6 >= 2.35`, i.e.
   Ubuntu 22.04 / Debian 12 or newer). On older systems apt will refuse to install them.
-- Lookout needs GTK 4.14, libadwaita 1.5 and WebKitGTK 6.0, i.e. Ubuntu 24.04 / Debian 13 or newer.
 - A newer version that is still marked as a prerelease on GitHub (e.g. SolidCraft's nightlies) isn't picked up.
 - If a release or asset is deleted upstream, its version stays in the index until it's pruned, but can't be
   installed anymore.
