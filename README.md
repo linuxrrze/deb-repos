@@ -10,7 +10,7 @@ APT repositories for software that publishes `.deb` files:
 | `mailcraft`  | [MailCraft](https://github.com/UCSLabs/mailcraft), mail, calendar and contacts for Microsoft 365, Outlook.com and IMAP (`mailcraft`) | amd64, arm64 | its GitHub releases |
 | `mailcraft-zidan` | [MailCraft](https://github.com/ZIDAN44/mailcraft) by ZIDAN44, a different local-first IMAP/SMTP mail client of the same name (`mailcraft`) | amd64, arm64, riscv64 | its GitHub releases |
 | `pkcs-manager` | [PKCS#11 Manager](https://github.com/linuxrrze/pkcs-manager), a graphical manager for certificates and keys on PKCS#11 tokens and HSMs (`pkcs11-manager`) | amd64, arm64 | its GitHub releases |
-| `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI); empty until its first release | amd64, arm64 | its GitHub releases |
+| `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI) | amd64, arm64 | its GitHub releases |
 | `fast-rdp-server` | [fast-rdp-server](https://github.com/linuxrrze/fast-rdp-server), a multi-user RDP terminal server (`fastrdp-server`, `fastrdp-webgate` and their parts) for Debian 13 and Ubuntu 26.04 | amd64 | its GitHub releases |
 | `slim-scan`  | [Slim Scan](https://github.com/linuxrrze/slim-scan), scans all pages from a document feeder into one PDF (`slim-scan`: command, `slim-scan-gui`: desktop app) | all | its GitHub releases |
 | `audio-transcribe` | [audio-transcribe](https://github.com/linuxrrze/audio-transcribe) (`transcribe`) | amd64 | its GitHub releases |
