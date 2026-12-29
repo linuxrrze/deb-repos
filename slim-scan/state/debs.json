@@ -1,0 +1,30 @@
+{
+ "linuxrrze/slim-scan/releases/download/v1.3.2/slim-scan-gui_1.3.2_all.deb": {
+  "control": "Package: slim-scan-gui\nSource: slim-scan\nVersion: 1.3.2\nArchitecture: all\nMaintainer: Marcel Ritter <marcel+it+github@linux-ng.de>\nInstalled-Size: 229\nDepends: slim-scan (= 1.3.2), python3 (>= 3.9), python3-gi, gir1.2-gtk-4.0 (>= 4.12), gir1.2-adw-1 (>= 1.5)\nSection: graphics\nPriority: optional\nHomepage: https://github.com/linuxrrze/slim-scan\nDescription: scan documents from a network scanner into PDF files (desktop app)\n Slim Scan is a GTK 4 / libadwaita app built on slim-scan. It scans every\n page in a scanner's document feeder into one PDF, shows the pages for\n review and correction before saving, and can make the PDF searchable.\n .\n It can stay in the status bar and start at login.",
+  "md5": "46963610099e01bffec64e0ed2f21f69",
+  "sha1": "770214455243b544bd974bcb921da4784e444cd0",
+  "sha256": "c394a5689a3e62bda81f77f003f24f5c74a0f3346446abf687d6d362c800c179",
+  "size": 55380
+ },
+ "linuxrrze/slim-scan/releases/download/v1.3.2/slim-scan_1.3.2_all.deb": {
+  "control": "Package: slim-scan\nVersion: 1.3.2\nArchitecture: all\nMaintainer: Marcel Ritter <marcel+it+github@linux-ng.de>\nInstalled-Size: 184\nDepends: python3 (>= 3.9)\nRecommends: tesseract-ocr, tesseract-ocr-osd\nSuggests: ocrmypdf, sane-utils, slim-scan-gui\nSection: graphics\nPriority: optional\nHomepage: https://github.com/linuxrrze/slim-scan\nDescription: scan all pages from a document feeder into one PDF\n slim-scan scans every page in a scanner's document feeder into a single\n PDF. It talks to network scanners over WSD (built in) or to any scanner\n SANE supports, through scanimage.\n .\n It removes blank pages, finds the paper size, straightens and turns pages\n upright, and can add a searchable text layer with Tesseract or OCRmyPDF.\n It was developed against the Epson ES-580W.\n .\n This package contains the slim-scan command. The desktop app is in\n slim-scan-gui.",
+  "md5": "29d74dbd9be49c295f80f27a9e1e757b",
+  "sha1": "f61f818adb1f10bf324932bf9341165e85742e3e",
+  "sha256": "b650c8a03efdd30f5760fe4ea172bd691b6a44dbb311a6bcef886c95f803a918",
+  "size": 58284
+ },
+ "linuxrrze/slim-scan/releases/download/v1.3.3/slim-scan-gui_1.3.3_all.deb": {
+  "control": "Package: slim-scan-gui\nSource: slim-scan\nVersion: 1.3.3\nArchitecture: all\nMaintainer: Marcel Ritter <marcel+it+github@linux-ng.de>\nInstalled-Size: 229\nDepends: slim-scan (= 1.3.3), python3 (>= 3.9), python3-gi, gir1.2-gtk-4.0 (>= 4.12), gir1.2-adw-1 (>= 1.5)\nSection: graphics\nPriority: optional\nHomepage: https://github.com/linuxrrze/slim-scan\nDescription: scan documents from a network scanner into PDF files (desktop app)\n Slim Scan is a GTK 4 / libadwaita app built on slim-scan. It scans every\n page in a scanner's document feeder into one PDF, shows the pages for\n review and correction before saving, and can make the PDF searchable.\n .\n It can stay in the status bar and start at login.",
+  "md5": "2624c839d1a5adcba915781430142c03",
+  "sha1": "07465e7fb2d1100e98f010359733be9900752840",
+  "sha256": "6a0427f1874b7314f44bbeb7015afec20734d13def43f4b8fd1afd9e52798ae6",
+  "size": 55588
+ },
+ "linuxrrze/slim-scan/releases/download/v1.3.3/slim-scan_1.3.3_all.deb": {
+  "control": "Package: slim-scan\nVersion: 1.3.3\nArchitecture: all\nMaintainer: Marcel Ritter <marcel+it+github@linux-ng.de>\nInstalled-Size: 184\nDepends: python3 (>= 3.9)\nRecommends: tesseract-ocr, tesseract-ocr-osd\nSuggests: ocrmypdf, sane-utils, slim-scan-gui\nSection: graphics\nPriority: optional\nHomepage: https://github.com/linuxrrze/slim-scan\nDescription: scan all pages from a document feeder into one PDF\n slim-scan scans every page in a scanner's document feeder into a single\n PDF. It talks to network scanners over WSD (built in) or to any scanner\n SANE supports, through scanimage.\n .\n It removes blank pages, finds the paper size, straightens and turns pages\n upright, and can add a searchable text layer with Tesseract or OCRmyPDF.\n It was developed against the Epson ES-580W.\n .\n This package contains the slim-scan command. The desktop app is in\n slim-scan-gui.",
+  "md5": "734fe27824bb11af020601f4381987b4",
+  "sha1": "cffd9df6662c8fecd93a2d92b5c3cd288bad1f8b",
+  "sha256": "00d1f1b56f821d8ce78426c223a8175b72a5c37fee5be83641825ea515c13341",
+  "size": 58272
+ }
+}
