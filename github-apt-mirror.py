@@ -30,6 +30,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from email.utils import formatdate
 from pathlib import Path
@@ -190,6 +191,12 @@ class Mirror:
         for rel in stable_releases(self.a.org, repo, self.a.releases):
             self.sync_release(repo, rel, skipped)
 
+    def indexed_version(self, repo, name):
+        """Is this package version already indexed from another release of the repo? Some
+        releases attach unchanged packages again; prune() would drop those after every download."""
+        return (re.fullmatch(r"[^_]+_\d[^_]*_[a-z0-9]+\.deb", name) is not None
+                and any(p.startswith(f"{self.a.org}/{repo}/") and p.endswith(f"/{name}") for p in self.cache))
+
     def sync_release(self, repo, rel, skipped):
         # Longest name first: some releases attach the same .deb a second time under a
         # name without version (e.g. app-linux-x86_64.deb), only the first one is indexed
@@ -205,7 +212,7 @@ class Mirror:
             m = (re.search(r"-linux-([a-z0-9_]+)\.deb$", asset["name"])
                  or re.search(r"_([a-z0-9_]+)\.deb$", asset["name"]))
             arch = ASSET_ARCH.get(m.group(1), m.group(1)) if m else None
-            if self.a.arch and arch not in self.a.arch:
+            if self.a.arch and arch not in self.a.arch and arch != "all":
                 continue
             digest = (asset.get("digest") or "").removeprefix("sha256:") or None
             if digest:  # without one, a duplicate is only dropped by prune()
@@ -214,10 +221,11 @@ class Mirror:
                 seen.add(digest)
             url = asset["browser_download_url"]
             if self.remote:
-                path = url.removeprefix(DEB_HOST)
-                if path == url:
+                if not url.startswith(DEB_HOST):
                     raise ValueError(f"{url} is not below {DEB_HOST}")
-                if path in self.cache:
+                # Filename: is not percent-encoded, apt does that itself (GitHub has + as %2B)
+                path = urllib.parse.unquote(url.removeprefix(DEB_HOST))
+                if path in self.cache or self.indexed_version(repo, asset["name"]):
                     continue
             else:
                 pkgdir = self.pool / repo[0].lower() / repo

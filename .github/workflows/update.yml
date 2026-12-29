@@ -10,9 +10,12 @@ name: Update repositories
 #   mailcraft-zidan/  MailCraft (ZIDAN44), .debs served from its GitHub releases
 #   pkcs-manager/  PKCS#11 Manager, .debs served from its GitHub releases
 #   zfs-space/   zspace, .debs served from its GitHub releases
+#   fast-rdp-server/  fast-rdp-server, .debs served from its GitHub releases
+#   slim-scan/   Slim Scan, .debs served from its GitHub releases
+#   audio-transcribe/  audio-transcribe, .debs served from its GitHub releases
 #
 # Only the index entries are committed back to this repository (zoom/versions.txt,
-# zoom/stanzas/, */state/debs.json), the .deb files are never stored.
+# zoom/stanzas/, */state*/debs.json), the .deb files are never stored.
 
 on:
   schedule:
@@ -28,6 +31,9 @@ on:
       - 'mailcraft-zidan/state/debs.json'
       - 'pkcs-manager/state/debs.json'
       - 'zfs-space/state/debs.json'
+      - 'fast-rdp-server/state-*/debs.json'
+      - 'slim-scan/state/debs.json'
+      - 'audio-transcribe/state/debs.json'
       - 'zoom/versions.txt'
       - 'zoom/versions-skipped.txt'
       - 'zoom/stanzas/**'
@@ -175,13 +181,62 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - id: fast-rdp-server
+        name: 'fast-rdp-server: index new releases'
+        run: |
+          # The builds for Debian 13 and Ubuntu 26.04 need different library versions, so each gets
+          # its own suite. Without debug symbols and the package that adds the project's own repository
+          result=0
+          for suite in trixie:deb13 resolute:ubuntu26.04; do
+            ./github-apt-mirror.py --org linuxrrze --repos fast-rdp-server --name fast-rdp-server \
+                --releases 5 --keep 5 --arch amd64 --suite "${suite%%:*}" \
+                --assets "^(?!fastrdp-archive-keyring_|[^_]*-dbgsym_).*\.${suite#*:}_" \
+                --out public/fast-rdp-server --state "fast-rdp-server/state-${suite%%:*}" \
+                --remote-debs "${{ steps.pages.outputs.base_url }}/fast-rdp-server/" --gpg-key "$KEY_ID" \
+                2> >(tee -a "$RUNNER_TEMP/fast-rdp-server.log" >&2) || result=$?
+          done
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/fast-rdp-server.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - id: slim-scan
+        name: 'slim-scan: index new releases'
+        run: |
+          # Only has packages for all architectures, --arch says which ones to publish them for
+          result=0
+          ./github-apt-mirror.py --org linuxrrze --repos slim-scan --name slim-scan \
+              --releases 5 --keep 5 --arch amd64 arm64 riscv64 \
+              --out public/slim-scan --state slim-scan/state \
+              --remote-debs "${{ steps.pages.outputs.base_url }}/slim-scan/" --gpg-key "$KEY_ID" \
+              2> >(tee "$RUNNER_TEMP/slim-scan.log" >&2) || result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/slim-scan.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - id: audio-transcribe
+        name: 'audio-transcribe: index new releases'
+        run: |
+          result=0
+          ./github-apt-mirror.py --org linuxrrze --repos audio-transcribe --name audio-transcribe \
+              --releases 5 --keep 5 --arch amd64 \
+              --out public/audio-transcribe --state audio-transcribe/state \
+              --remote-debs "${{ steps.pages.outputs.base_url }}/audio-transcribe/" --gpg-key "$KEY_ID" \
+              2> >(tee "$RUNNER_TEMP/audio-transcribe.log" >&2) || result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/audio-transcribe.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Commit the new index entries
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add zoom/versions.txt zoom/stanzas/ solidcraft/state/debs.json lookout/state/debs.json \
             mailcraft/state/debs.json mailcraft-zidan/state/debs.json \
-            pkcs-manager/state/debs.json zfs-space/state/debs.json
+            pkcs-manager/state/debs.json zfs-space/state/debs.json \
+            fast-rdp-server/state-*/debs.json slim-scan/state/debs.json audio-transcribe/state/debs.json
           if ! git diff --cached --quiet; then
             added=$(paste -sd, "$RUNNER_TEMP/added" | sed 's/,/, /g')
             if [ -n "$added" ]; then
@@ -201,9 +256,10 @@ jobs:
       # Never replace the published repositories with incomplete ones
       - id: complete
         run: |
-          for repo in zoom solidcraft lookout mailcraft mailcraft-zidan pkcs-manager zfs-space; do
-            if [ ! -f "public/$repo/dists/stable/InRelease" ]; then
-              echo "::error::public/$repo has no signed index, not deploying"
+          for suite in {zoom,solidcraft,lookout,mailcraft,mailcraft-zidan,pkcs-manager,zfs-space}/dists/stable \
+                       fast-rdp-server/dists/{trixie,resolute} {slim-scan,audio-transcribe}/dists/stable; do
+            if [ ! -f "public/$suite/InRelease" ]; then
+              echo "::error::public/$suite has no signed index, not deploying"
               exit 1
             fi
           done
@@ -235,7 +291,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Report failures
-        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.lookout.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.mailcraft-zidan.outputs.result != '0' || steps.pkcs-manager.outputs.result != '0' || steps.zfs-space.outputs.result != '0'
+        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.lookout.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.mailcraft-zidan.outputs.result != '0' || steps.pkcs-manager.outputs.result != '0' || steps.zfs-space.outputs.result != '0' || steps.fast-rdp-server.outputs.result != '0' || steps.slim-scan.outputs.result != '0' || steps.audio-transcribe.outputs.result != '0'
         run: |
           case "${{ steps.zoom.outputs.result }}" in
             0) ;;
@@ -260,5 +316,14 @@ jobs:
           fi
           if [ "${{ steps.zfs-space.outputs.result }}" != 0 ]; then
             echo "::error::Some zfs-space releases couldn't be indexed, see the lines starting with 'error' in the 'zfs-space' step"
+          fi
+          if [ "${{ steps.fast-rdp-server.outputs.result }}" != 0 ]; then
+            echo "::error::Some fast-rdp-server releases couldn't be indexed, see the lines starting with 'error' in the 'fast-rdp-server' step"
+          fi
+          if [ "${{ steps.slim-scan.outputs.result }}" != 0 ]; then
+            echo "::error::Some slim-scan releases couldn't be indexed, see the lines starting with 'error' in the 'slim-scan' step"
+          fi
+          if [ "${{ steps.audio-transcribe.outputs.result }}" != 0 ]; then
+            echo "::error::Some audio-transcribe releases couldn't be indexed, see the lines starting with 'error' in the 'audio-transcribe' step"
           fi
           exit 1

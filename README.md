@@ -1,6 +1,6 @@
 # deb-repos
 
-APT repositories for software that publishes `.deb` files, mostly projects that have no APT repository of their own:
+APT repositories for software that publishes `.deb` files:
 
 | Repository   | Packages                                                     | Architectures          | .deb files served from |
 |--------------|--------------------------------------------------------------|------------------------|------------------------|
@@ -11,6 +11,9 @@ APT repositories for software that publishes `.deb` files, mostly projects that 
 | `mailcraft-zidan` | [MailCraft](https://github.com/ZIDAN44/mailcraft) by ZIDAN44, a different local-first IMAP/SMTP mail client of the same name (`mailcraft`) | amd64, arm64, riscv64 | its GitHub releases |
 | `pkcs-manager` | [PKCS#11 Manager](https://github.com/linuxrrze/pkcs-manager), a graphical manager for certificates and keys on PKCS#11 tokens and HSMs (`pkcs11-manager`) | amd64, arm64 | its GitHub releases |
 | `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI); empty until its first release | amd64, arm64 | its GitHub releases |
+| `fast-rdp-server` | [fast-rdp-server](https://github.com/linuxrrze/fast-rdp-server), a multi-user RDP terminal server (`fastrdp-server`, `fastrdp-webgate` and their parts) for Debian 13 and Ubuntu 26.04 | amd64 | its GitHub releases |
+| `slim-scan`  | [Slim Scan](https://github.com/linuxrrze/slim-scan), scans all pages from a document feeder into one PDF (`slim-scan`: command, `slim-scan-gui`: desktop app) | all | its GitHub releases |
+| `audio-transcribe` | [audio-transcribe](https://github.com/linuxrrze/audio-transcribe) (`transcribe`) | amd64 | its GitHub releases |
 
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
@@ -63,7 +66,7 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
 Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `lookout`, `mailcraft`,
-`mailcraft-zidan`, `pkcs-manager` or `zfs-space`:
+`mailcraft-zidan`, `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan` or `audio-transcribe`:
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -76,7 +79,10 @@ Signed-By: /etc/apt/keyrings/deb-repos.asc
 EOF
 ```
 
-and install:
+`fast-rdp-server` has one suite per distribution release: there, use `Suites: trixie` (Debian 13) or
+`Suites: resolute` (Ubuntu 26.04) instead of `stable`.
+
+Then install:
 
 ```sh
 sudo apt update
@@ -86,12 +92,16 @@ sudo apt install lookout                             # lookout
 sudo apt install mailcraft                           # mailcraft or mailcraft-zidan
 sudo apt install pkcs11-manager                      # pkcs-manager (Debian 13, Ubuntu 24.04 or newer)
 sudo apt install zspace                              # zfs-space, or zspace-gui for the desktop GUI
+sudo apt install fastrdp-server                      # fast-rdp-server
+sudo apt install slim-scan-gui                       # slim-scan, or slim-scan for just the command
+sudo apt install transcribe                          # audio-transcribe
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
 unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are `zoom-ubuntu-repo`,
 `solidcraft-mirror`, `lookout-mirror`, `mailcraft-mirror`, `mailcraft-zidan-mirror`,
-`pkcs-manager-mirror` and `zfs-space-mirror`.
+`pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror` and
+`audio-transcribe-mirror`.
 
 ## Older versions
 
@@ -110,6 +120,9 @@ sudo apt-mark hold solidcraft            # keep it from being upgraded (undo wit
 - `mailcraft-zidan`: the last 5 versions.
 - `pkcs-manager`: the last 5 versions.
 - `zfs-space`: the last 5 versions.
+- `fast-rdp-server`: the last 5 versions of each package.
+- `slim-scan`: the last 5 versions.
+- `audio-transcribe`: the last 5 versions.
 
 ## Removal
 
@@ -131,7 +144,10 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
   mailcraft-zidan/state/debs.json    github-apt-mirror.py (mailcraft-zidan) mailcraft/   mirrors.txt, dists/stable/...
   pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    mailcraft-zidan/ mirrors.txt, dists/stable/...
   zfs-space/state/debs.json          github-apt-mirror.py (zfs-space)       pkcs-manager/ mirrors.txt, dists/stable/...
-                               ◀──   commit new index entries              zfs-space/   mirrors.txt, dists/stable/...
+  fast-rdp-server/state-*/debs.json  github-apt-mirror.py (fast-rdp-server) zfs-space/   mirrors.txt, dists/stable/...
+  slim-scan/state/debs.json          github-apt-mirror.py (slim-scan)       fast-rdp-server/ mirrors.txt, dists/{trixie,resolute}/...
+  audio-transcribe/state/debs.json   github-apt-mirror.py (audio-transcribe) slim-scan/  mirrors.txt, dists/stable/...
+                               ◀──   commit new index entries              audio-transcribe/ mirrors.txt, dists/stable/...
 ```
 
 - Each `mirrors.txt` is a list for apt's `mirror+` method: index files are fetched from GitHub Pages
@@ -158,7 +174,8 @@ All repositories except `zoom` are built by `github-apt-mirror.py`. For the give
 1. looks at the **latest stable release** (or the newest `--releases N`) of every non-archived repo, pushed to
    within the last year, that has `.deb` assets (prereleases and drafts are ignored),
 2. downloads the new `.deb` files and checks each against its published SHA-256 (a `.deb` that is attached a
-   second time under another name, e.g. `solidcraft-linux-x86_64.deb`, is only indexed once),
+   second time under another name, e.g. `solidcraft-linux-x86_64.deb`, is only indexed once,
+   and so is a package version that several releases attach),
 3. keeps the newest `--keep` versions per package and architecture,
 4. writes `Packages`/`Release` indexes, signs them with your GPG key and swaps them into place.
 
@@ -177,6 +194,11 @@ have one build for Debian 13 and one for Ubuntu 26.04. Only the Debian one is in
 Ubuntu one has the higher version number (`~ubuntu26.04`), but needs a newer libc6 than Debian 13 has.
 `zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, an
 empty index is published as long as there is no release.
+
+`fast-rdp-server` is indexed twice into the same `--out`, with `--suite trixie` for the `.deb13` builds and
+`--suite resolute` for the `.ubuntu26.04` ones, as they need different library versions. Each suite has its own
+`--state`. `--assets` leaves out the debug symbols and `fastrdp-archive-keyring`, which would add the project's own
+APT repository. `slim-scan` only has `Architecture: all` packages; they are published for each `--arch`.
 
 To add another project that publishes `.deb` files with its GitHub releases, add a step like the `solidcraft`
 one to the workflow, its `<name>/state/debs.json` to the `git add` line and the path triggers, and the name to
