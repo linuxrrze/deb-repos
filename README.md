@@ -9,6 +9,8 @@ Unofficial APT repositories for software that ships `.deb` files but has no APT 
 | `lookout`    | [Lookout](https://github.com/gavindi/lookout), a GNOME mail, calendar and contacts client (`lookout`) | amd64 | its GitHub releases |
 | `mailcraft`  | [MailCraft](https://github.com/UCSLabs/mailcraft), mail, calendar and contacts for Microsoft 365, Outlook.com and IMAP (`mailcraft`) | amd64, arm64 | its GitHub releases |
 | `mailcraft-zidan` | [MailCraft](https://github.com/ZIDAN44/mailcraft) by ZIDAN44, a different local-first IMAP/SMTP mail client of the same name (`mailcraft`) | amd64, arm64, riscv64 | its GitHub releases |
+| `pkcs-manager` | [PKCS#11 Manager](https://github.com/linuxrrze/pkcs-manager), a graphical manager for certificates and keys on PKCS#11 tokens and HSMs (`pkcs11-manager`) | amd64, arm64 | its GitHub releases |
+| `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI); empty until its first release | amd64, arm64 | its GitHub releases |
 
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
@@ -60,7 +62,8 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
-Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `lookout`, `mailcraft` or `mailcraft-zidan`:
+Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `lookout`, `mailcraft`,
+`mailcraft-zidan`, `pkcs-manager` or `zfs-space`:
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -81,11 +84,14 @@ sudo apt install zoom                                # zoom
 sudo apt install solidcraft                          # solidcraft
 sudo apt install lookout                             # lookout
 sudo apt install mailcraft                           # mailcraft or mailcraft-zidan
+sudo apt install pkcs11-manager                      # pkcs-manager (Debian 13, Ubuntu 24.04 or newer)
+sudo apt install zspace                              # zfs-space, or zspace-gui for the desktop GUI
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
 unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are `zoom-ubuntu-repo`,
-`solidcraft-mirror`, `lookout-mirror`, `mailcraft-mirror` and `mailcraft-zidan-mirror`.
+`solidcraft-mirror`, `lookout-mirror`, `mailcraft-mirror`, `mailcraft-zidan-mirror`,
+`pkcs-manager-mirror` and `zfs-space-mirror`.
 
 ## Older versions
 
@@ -102,6 +108,8 @@ sudo apt-mark hold solidcraft            # keep it from being upgraded (undo wit
 - `lookout`: the last 5 versions.
 - `mailcraft`: the last 5 versions.
 - `mailcraft-zidan`: the last 5 versions.
+- `pkcs-manager`: the last 5 versions.
+- `zfs-space`: the last 5 versions.
 
 ## Removal
 
@@ -121,7 +129,9 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
   lookout/state/debs.json            github-apt-mirror.py (lookout)         solidcraft/  mirrors.txt, dists/stable/...
   mailcraft/state/debs.json          github-apt-mirror.py (mailcraft)       lookout/     mirrors.txt, dists/stable/...
   mailcraft-zidan/state/debs.json    github-apt-mirror.py (mailcraft-zidan) mailcraft/   mirrors.txt, dists/stable/...
-                               ◀──   commit new index entries              mailcraft-zidan/ mirrors.txt, dists/stable/...
+  pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    mailcraft-zidan/ mirrors.txt, dists/stable/...
+  zfs-space/state/debs.json          github-apt-mirror.py (zfs-space)       pkcs-manager/ mirrors.txt, dists/stable/...
+                               ◀──   commit new index entries              zfs-space/   mirrors.txt, dists/stable/...
 ```
 
 - Each `mirrors.txt` is a list for apt's `mirror+` method: index files are fetched from GitHub Pages
@@ -143,7 +153,7 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
 
 ## GitHub releases: `github-apt-mirror.py`
 
-`solidcraft`, `lookout`, `mailcraft` and `mailcraft-zidan` are built by `github-apt-mirror.py`. For the given org (or some of its repos), it
+All repositories except `zoom` are built by `github-apt-mirror.py`. For the given org (or some of its repos), it
 
 1. looks at the **latest stable release** (or the newest `--releases N`) of every non-archived repo, pushed to
    within the last year, that has `.deb` assets (prereleases and drafts are ignored),
@@ -162,6 +172,12 @@ only looking at the latest one every 3 hours could miss some. `lookout` uses
 `--org UCSLabs --repos mailcraft --releases 5 --keep 5` and `mailcraft-zidan`
 `--org ZIDAN44 --repos mailcraft --name mailcraft-zidan --releases 5 --keep 5`.
 
+`pkcs-manager` uses `--org linuxrrze --repos pkcs-manager --releases 5 --keep 5 --assets '\.deb13_'`: its releases
+have one build for Debian 13 and one for Ubuntu 26.04. Only the Debian one is indexed, as it runs on both; the
+Ubuntu one has the higher version number (`~ubuntu26.04`), but needs a newer libc6 than Debian 13 has.
+`zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, an
+empty index is published as long as there is no release.
+
 To add another project that publishes `.deb` files with its GitHub releases, add a step like the `solidcraft`
 one to the workflow, its `<name>/state/debs.json` to the `git add` line and the path triggers, and the name to
 the completeness check.
@@ -177,6 +193,7 @@ Dependencies: `python3` (stdlib only), `dpkg` (for `dpkg-deb`), `gpg`. Nothing f
 --max-age-days N     discovery skips repos not pushed to in N days (default 365)
 --arch amd64 ...     only these architectures (amd64, arm64, riscv64); packages for
                      other architectures are removed from the pool
+--assets REGEX       only .deb assets whose file name matches (default: all)
 --keep N             versions kept per package/arch (default 2)
 --gpg-key FPR        signing key; without one the repo is unsigned
 --name NAME          keyring file name <NAME>-archive-keyring.{asc,gpg} (default: --org)

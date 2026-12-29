@@ -8,6 +8,8 @@ name: Update repositories
 #   lookout/     Lookout, .debs served from its GitHub releases
 #   mailcraft/   MailCraft (UCSLabs), .debs served from its GitHub releases
 #   mailcraft-zidan/  MailCraft (ZIDAN44), .debs served from its GitHub releases
+#   pkcs-manager/  PKCS#11 Manager, .debs served from its GitHub releases
+#   zfs-space/   zspace, .debs served from its GitHub releases
 #
 # Only the index entries are committed back to this repository (zoom/versions.txt,
 # zoom/stanzas/, */state/debs.json), the .deb files are never stored.
@@ -24,6 +26,8 @@ on:
       - 'lookout/state/debs.json'
       - 'mailcraft/state/debs.json'
       - 'mailcraft-zidan/state/debs.json'
+      - 'pkcs-manager/state/debs.json'
+      - 'zfs-space/state/debs.json'
       - 'zoom/versions.txt'
       - 'zoom/versions-skipped.txt'
       - 'zoom/stanzas/**'
@@ -139,12 +143,45 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - id: pkcs-manager
+        name: 'pkcs-manager: index new releases'
+        run: |
+          # Each release has a build for Debian 13 and one for Ubuntu 26.04. Only index the Debian one,
+          # it runs on both: ~ubuntu26.04 is the higher version, but can't be installed on Debian 13
+          result=0
+          ./github-apt-mirror.py --org linuxrrze --repos pkcs-manager --name pkcs-manager \
+              --releases 5 --keep 5 --assets '\.deb13_' \
+              --out public/pkcs-manager --state pkcs-manager/state \
+              --remote-debs "${{ steps.pages.outputs.base_url }}/pkcs-manager/" --gpg-key "$KEY_ID" \
+              2> >(tee "$RUNNER_TEMP/pkcs-manager.log" >&2) || result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/pkcs-manager.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - id: zfs-space
+        name: 'zfs-space: index new releases'
+        run: |
+          # With --arch there is a (then empty) index even before the first release; without
+          # one, the completeness check below would stop all repositories from being deployed
+          result=0
+          ./github-apt-mirror.py --org linuxrrze --repos zfs-space --name zfs-space \
+              --releases 5 --keep 5 --arch amd64 arm64 \
+              --out public/zfs-space --state zfs-space/state \
+              --remote-debs "${{ steps.pages.outputs.base_url }}/zfs-space/" --gpg-key "$KEY_ID" \
+              2> >(tee "$RUNNER_TEMP/zfs-space.log" >&2) || result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/zfs-space.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Commit the new index entries
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add zoom/versions.txt zoom/stanzas/ solidcraft/state/debs.json lookout/state/debs.json \
-            mailcraft/state/debs.json mailcraft-zidan/state/debs.json
+            mailcraft/state/debs.json mailcraft-zidan/state/debs.json \
+            pkcs-manager/state/debs.json zfs-space/state/debs.json
           if ! git diff --cached --quiet; then
             added=$(paste -sd, "$RUNNER_TEMP/added" | sed 's/,/, /g')
             if [ -n "$added" ]; then
@@ -164,7 +201,7 @@ jobs:
       # Never replace the published repositories with incomplete ones
       - id: complete
         run: |
-          for repo in zoom solidcraft lookout mailcraft mailcraft-zidan; do
+          for repo in zoom solidcraft lookout mailcraft mailcraft-zidan pkcs-manager zfs-space; do
             if [ ! -f "public/$repo/dists/stable/InRelease" ]; then
               echo "::error::public/$repo has no signed index, not deploying"
               exit 1
@@ -198,7 +235,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Report failures
-        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.lookout.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.mailcraft-zidan.outputs.result != '0'
+        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.lookout.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.mailcraft-zidan.outputs.result != '0' || steps.pkcs-manager.outputs.result != '0' || steps.zfs-space.outputs.result != '0'
         run: |
           case "${{ steps.zoom.outputs.result }}" in
             0) ;;
@@ -217,5 +254,11 @@ jobs:
           fi
           if [ "${{ steps.mailcraft-zidan.outputs.result }}" != 0 ]; then
             echo "::error::Some mailcraft-zidan releases couldn't be indexed, see the lines starting with 'error' in the 'mailcraft-zidan' step"
+          fi
+          if [ "${{ steps.pkcs-manager.outputs.result }}" != 0 ]; then
+            echo "::error::Some pkcs-manager releases couldn't be indexed, see the lines starting with 'error' in the 'pkcs-manager' step"
+          fi
+          if [ "${{ steps.zfs-space.outputs.result }}" != 0 ]; then
+            echo "::error::Some zfs-space releases couldn't be indexed, see the lines starting with 'error' in the 'zfs-space' step"
           fi
           exit 1

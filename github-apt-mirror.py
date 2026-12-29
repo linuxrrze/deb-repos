@@ -193,7 +193,8 @@ class Mirror:
     def sync_release(self, repo, rel, skipped):
         # Longest name first: some releases attach the same .deb a second time under a
         # name without version (e.g. app-linux-x86_64.deb), only the first one is indexed
-        debs = sorted((x for x in rel["assets"] if x["name"].endswith(".deb")),
+        debs = sorted((x for x in rel["assets"] if x["name"].endswith(".deb")
+                       and (not self.a.assets or self.a.assets.search(x["name"]))),
                       key=lambda x: (-len(x["name"]), x["name"]))
         if not debs:
             return
@@ -406,6 +407,8 @@ def main():
                    help="when discovering, skip repos not pushed to for this many days (default 365)")
     p.add_argument("--arch", nargs="+", choices=sorted(ASSET_ARCH.values()),
                    help="only these Debian architectures; others are removed from the pool (default: all)")
+    p.add_argument("--assets", metavar="REGEX", type=re.compile,
+                   help="only .deb assets whose file name matches, e.g. '\\.deb13_' (default: all)")
     p.add_argument("--suite", default="stable")
     p.add_argument("--origin", help="Origin/Label of the Release file (default: <name>-mirror)")
     p.add_argument("--keep", type=int, default=2, help="versions to keep per package and arch (default 2)")
