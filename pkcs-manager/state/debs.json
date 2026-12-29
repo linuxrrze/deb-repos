@@ -1,0 +1,72 @@
+{
+ "linuxrrze/pkcs-manager/releases/download/v0.1.18/pkcs11-manager_0.1.18.deb13_amd64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.18~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 35491\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "7831a7f9845df855b87e8630a61774ca",
+  "sha1": "28d608088c89dde8567d53f87f0574ed3d22770f",
+  "sha256": "bb05f338c008e2b84a831cb5adeb5b701493246a1e5947e49b4d0c4267a5f217",
+  "size": 11795900
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.18/pkcs11-manager_0.1.18.deb13_arm64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.18~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 32215\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "a5463be90c0948122fde229ab0895e40",
+  "sha1": "ff20aefa607e8cc1e608f576320c18a8a67854e9",
+  "sha256": "db80d95c354a113abd200d9165e13df82dc4db31bd35ceecf602a7a5a931f95c",
+  "size": 10761672
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.19/pkcs11-manager_0.1.19.deb13_amd64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.19~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 36127\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "0371eed604c9b048b155e8bcd4a1055e",
+  "sha1": "00e6ff296c76dff73901f2e7624630a68bebf8c5",
+  "sha256": "c5150853fb43f5194004ae17fd7283d25f272f6ecc15fc1650e769424b218dad",
+  "size": 12129604
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.19/pkcs11-manager_0.1.19.deb13_arm64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.19~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 32786\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "cb90c5534db61b655731a3f12aa4e6ac",
+  "sha1": "6612762da70f917a64fd4683a3a25a4694ff74ca",
+  "sha256": "63b7418f209c227854e16241f5ef84e433e43442f235199dc85e0702dd78d32c",
+  "size": 11070524
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.20/pkcs11-manager_0.1.20.deb13_amd64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.20~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 36146\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "c606eec4882e69621cd024bb06d9e826",
+  "sha1": "f94751ee040f65ce039a6d8e12cf325078008c52",
+  "sha256": "8f0e3784bef2145cdd9593752e3ddd59f6e9d3dafe9ac5cddec80bd56f63a715",
+  "size": 12179596
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.20/pkcs11-manager_0.1.20.deb13_arm64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.20~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 32800\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "0bcbbd51224cbbf1dbf410afbd2433f0",
+  "sha1": "6a258e8097a5df86811d4ba978266d60a0dd6e9a",
+  "sha256": "507bf4e6d25812e329810ec251b79876648445c2d1a88766ac831d755f100cc4",
+  "size": 11083728
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.21/pkcs11-manager_0.1.21.deb13_amd64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.21~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 36174\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "7d731496909d87b787494d995bedecf9",
+  "sha1": "41ab7470d9a1a8d22bdf12e098fe7a1038420fc7",
+  "sha256": "e3c889a8b4f76dcbd8e12067545402c27c0288b9a683962db95ffc37d8997934",
+  "size": 12173692
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.21/pkcs11-manager_0.1.21.deb13_arm64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.21~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 32867\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "596e5a1b1753b802ebd2aa312d5f81f5",
+  "sha1": "1d52fa56037bcebd14f08df87a88cbfdea295be4",
+  "sha256": "2621cab6dd2aa9cff54701793b5aef375c12518b6fd6e787654d14c22e1b4a70",
+  "size": 11087964
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.22/pkcs11-manager_0.1.22.deb13_amd64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.22~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 36069\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "0fb224e8780ece540e8b07d2f26b70a5",
+  "sha1": "409cf0ef442f7deca1586f65826da26fada5f90a",
+  "sha256": "ffc6432cf14310e776894a49f2c5ff1663c65f2dd8bc692b4d509e98e9a8a010",
+  "size": 11918888
+ },
+ "linuxrrze/pkcs-manager/releases/download/v0.1.22/pkcs11-manager_0.1.22.deb13_arm64.deb": {
+  "control": "Package: pkcs11-manager\nVersion: 0.1.22~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 32613\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: opensc-pkcs11 | softhsm2 | p11-kit-modules, libnss3\nSuggests: ykcs11\nConflicts: hsm-manager\nReplaces: hsm-manager\nDescription: Graphical manager for certificates and keys on PKCS#11 tokens and HSMs\n Browse the slots and tokens of any PKCS#11 module, inspect certificates and\n keys, generate key pairs and certificate requests on the token, import\n certificates and PKCS#12 files, manage PINs, and check whether a certificate\n is ready for S/MIME mail (for example with MailCraft).",
+  "md5": "4a0481f2123d8b232ebf760bdeeb79ed",
+  "sha1": "0b699be6762f5b2cc7351bad99742bacd7f1a9a5",
+  "sha256": "3cd4c96145509936aca56c074ebcc79a0e1c256395a017bc84d611ede1621a32",
+  "size": 10890584
+ }
+}
