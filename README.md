@@ -12,6 +12,7 @@ APT repositories for software that publishes `.deb` files:
 | `fast-rdp-server` | [fast-rdp-server](https://github.com/linuxrrze/fast-rdp-server), a multi-user RDP terminal server (`fastrdp-server`, `fastrdp-webgate` and their parts) for Debian 13 and Ubuntu 26.04 | amd64 | its GitHub releases |
 | `slim-scan`  | [Slim Scan](https://github.com/linuxrrze/slim-scan), scans all pages from a document feeder into one PDF (`slim-scan`: command, `slim-scan-gui`: desktop app) | all | its GitHub releases |
 | `audio-transcribe` | [audio-transcribe](https://github.com/linuxrrze/audio-transcribe) (`transcribe`) | amd64 | its GitHub releases |
+| `erechnungs-tools` | [erechnung](https://github.com/linuxrrze/erechnungs-tools), views, validates and repairs e-invoices: XRechnung, ZUGFeRD/Factur-X, Peppol BIS (`erechnung`) | amd64, arm64 | its GitHub releases |
 
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
@@ -67,7 +68,7 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
 Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `mailcraft`,
-`pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan` or `audio-transcribe`:
+`pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe` or `erechnungs-tools`:
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -95,13 +96,14 @@ sudo apt install zspace                              # zfs-space, or zspace-gui 
 sudo apt install fastrdp-server                      # fast-rdp-server
 sudo apt install slim-scan-gui                       # slim-scan, or slim-scan for just the command
 sudo apt install transcribe                          # audio-transcribe
+sudo apt install erechnung                           # erechnungs-tools
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
 unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are `zoom-ubuntu-repo`,
 `solidcraft-mirror`, `mailcraft-mirror`,
-`pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror` and
-`audio-transcribe-mirror`.
+`pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror`,
+`audio-transcribe-mirror` and `erechnungs-tools-mirror`.
 
 ## Older versions
 
@@ -121,6 +123,7 @@ sudo apt-mark hold solidcraft            # keep it from being upgraded (undo wit
 - `fast-rdp-server`: the last 5 versions of each package.
 - `slim-scan`: the last 5 versions.
 - `audio-transcribe`: the last 5 versions.
+- `erechnungs-tools`: the last 5 versions.
 
 ## Removal
 
@@ -143,7 +146,8 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
   fast-rdp-server/state-*/debs.json  github-apt-mirror.py (fast-rdp-server) zfs-space/   mirrors.txt, dists/stable/...
   slim-scan/state/debs.json          github-apt-mirror.py (slim-scan)       fast-rdp-server/ mirrors.txt, dists/{trixie,resolute}/...
   audio-transcribe/state/debs.json   github-apt-mirror.py (audio-transcribe) slim-scan/  mirrors.txt, dists/stable/...
-                               ◀──   commit new index entries              audio-transcribe/ mirrors.txt, dists/stable/...
+  erechnungs-tools/state/debs.json   github-apt-mirror.py (erechnungs-tools) audio-transcribe/ mirrors.txt, dists/stable/...
+                               ◀──   commit new index entries              erechnungs-tools/ mirrors.txt, dists/stable/...
 ```
 
 - Each `mirrors.txt` is a list for apt's `mirror+` method: index files are fetched from GitHub Pages
