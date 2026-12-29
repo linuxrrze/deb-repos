@@ -1,0 +1,16 @@
+{
+ "linuxrrze/erechnungs-tools/releases/download/v0.1.1/erechnung_0.1.1-1_amd64.deb": {
+  "control": "Package: erechnung\nVersion: 0.1.1-1\nArchitecture: amd64\nHomepage: https://github.com/linuxrrze/erechnungs-tools\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 12043\nDepends: libc6 (>= 2.34)\nRecommends: xdg-utils\nDescription: E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und pr\u00fcfen\n Zeigt, pr\u00fcft und repariert elektronische Rechnungen als XML (UBL, CII) oder\n als PDF mit eingebettetem XML, im Terminal oder mit \"erechnung gui\" im Browser.\n Pr\u00fcft gegen die Regeln von EN 16931, XRechnung, ZUGFeRD/Factur-X und Peppol\n BIS sowie elektronische Signaturen. Die Rechnungen bleiben auf dem eigenen\n Rechner.",
+  "md5": "b44ed9b87e7d0e517f0e694a54110e1c",
+  "sha1": "6646f2c8ee98210c353bdb0f3a9bf097adfe0325",
+  "sha256": "bc6fc737ab38b637da20e667919a7a53d9fa856746ee95fe7fbc8550b601dbf1",
+  "size": 3125488
+ },
+ "linuxrrze/erechnungs-tools/releases/download/v0.1.1/erechnung_0.1.1-1_arm64.deb": {
+  "control": "Package: erechnung\nVersion: 0.1.1-1\nArchitecture: arm64\nHomepage: https://github.com/linuxrrze/erechnungs-tools\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 11221\nDepends: libc6 (>= 2.34)\nRecommends: xdg-utils\nDescription: E-Rechnungen (XRechnung, ZUGFeRD/Factur-X, Peppol BIS) ansehen und pr\u00fcfen\n Zeigt, pr\u00fcft und repariert elektronische Rechnungen als XML (UBL, CII) oder\n als PDF mit eingebettetem XML, im Terminal oder mit \"erechnung gui\" im Browser.\n Pr\u00fcft gegen die Regeln von EN 16931, XRechnung, ZUGFeRD/Factur-X und Peppol\n BIS sowie elektronische Signaturen. Die Rechnungen bleiben auf dem eigenen\n Rechner.",
+  "md5": "dbc2b7fc27f1d9f5fd876d9bf409c970",
+  "sha1": "ce82f6ff96a0ad370155bd0685024c7ea9fcfc2f",
+  "sha256": "9626283c8886b629c70491d74bc790d02d885f9a216ede3af1cf5dce71ef1f95",
+  "size": 2855764
+ }
+}
