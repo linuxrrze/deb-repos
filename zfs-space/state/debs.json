@@ -54,5 +54,33 @@
   "sha1": "a33960e157f1ea1fc2036b257698be7875d1d740",
   "sha256": "621361fb759956ecd2a624ddecf9d32a4c25d63f2700f3ce5fa81cd8293f7f61",
   "size": 613280
+ },
+ "linuxrrze/zfs-space/releases/download/v0.1.2/zspace-gui_0.1.2-1_amd64.deb": {
+  "control": "Package: zspace-gui\nVersion: 0.1.2-1\nArchitecture: amd64\nHomepage: https://github.com/linuxrrze/zfs-space\nSection: admin\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 22167\nDepends: libc6 (>= 2.35)\nRecommends: zfsutils-linux, openssh-client, libxkbcommon0, libwayland-client0 | libx11-6, libvulkan1 | libegl1\nConflicts: zspace\nReplaces: zspace\nProvides: zspace\nDescription: Explore and manage ZFS space usage: datasets, snapshots, quotas and\n reservations\n zspace shows where the space of ZFS pools goes: per dataset the live data,\n space held by snapshots (unique to one snapshot vs. shared by several),\n children and reservations, with an exact \"what would deleting these snapshots\n free\" calculation. It can create and destroy snapshots and set quotas and\n reservations after a dry-run preview, locally or on remote hosts over ssh. This\n package has the CLI, the terminal UI and the desktop GUI (zspace gui).",
+  "md5": "083f75271d4fe67a1ddcb037d817f6a0",
+  "sha1": "eeeb8cdaaff61cc43ed892d37c5a88ec43e1a081",
+  "sha256": "2c7f05092ed4aac0b996dfa27fdde6d6a4a0e288878ddf933af4738f1a04be45",
+  "size": 6347060
+ },
+ "linuxrrze/zfs-space/releases/download/v0.1.2/zspace-gui_0.1.2-1_arm64.deb": {
+  "control": "Package: zspace-gui\nVersion: 0.1.2-1\nArchitecture: arm64\nHomepage: https://github.com/linuxrrze/zfs-space\nSection: admin\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 19875\nDepends: libc6 (>= 2.35)\nRecommends: zfsutils-linux, openssh-client, libxkbcommon0, libwayland-client0 | libx11-6, libvulkan1 | libegl1\nConflicts: zspace\nReplaces: zspace\nProvides: zspace\nDescription: Explore and manage ZFS space usage: datasets, snapshots, quotas and\n reservations\n zspace shows where the space of ZFS pools goes: per dataset the live data,\n space held by snapshots (unique to one snapshot vs. shared by several),\n children and reservations, with an exact \"what would deleting these snapshots\n free\" calculation. It can create and destroy snapshots and set quotas and\n reservations after a dry-run preview, locally or on remote hosts over ssh. This\n package has the CLI, the terminal UI and the desktop GUI (zspace gui).",
+  "md5": "a6aaea96b6296ea1bf1bf432aeb5c4ea",
+  "sha1": "c6e43bd6315160c3cdb466a640698d2fe7bed48c",
+  "sha256": "8c61e370271fa079e2d49a13417c3c603b9834c0a37df518e8922dda29b29f9e",
+  "size": 5573116
+ },
+ "linuxrrze/zfs-space/releases/download/v0.1.2/zspace_0.1.2-1_amd64.deb": {
+  "control": "Package: zspace\nVersion: 0.1.2-1\nArchitecture: amd64\nHomepage: https://github.com/linuxrrze/zfs-space\nSection: admin\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 2099\nDepends: libc6 (>= 2.34)\nRecommends: zfsutils-linux, openssh-client\nDescription: Explore and manage ZFS space usage: datasets, snapshots, quotas and\n reservations\n zspace shows where the space of ZFS pools goes: per dataset the live data,\n space held by snapshots (unique to one snapshot vs. shared by several),\n children and reservations, with an exact \"what would deleting these snapshots\n free\" calculation. It can create and destroy snapshots and set quotas and\n reservations after a dry-run preview, locally or on remote hosts over ssh. This\n package has the CLI and the terminal UI.",
+  "md5": "72a55080a3affba34e6cb5fbbf52acff",
+  "sha1": "addd054ec3a9c14133e95b85b16208753dbf4194",
+  "sha256": "419c264b1fff71ea4dd961c9103a4475c894c2e1d1197631732c7710d5d44087",
+  "size": 718320
+ },
+ "linuxrrze/zfs-space/releases/download/v0.1.2/zspace_0.1.2-1_arm64.deb": {
+  "control": "Package: zspace\nVersion: 0.1.2-1\nArchitecture: arm64\nHomepage: https://github.com/linuxrrze/zfs-space\nSection: admin\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 1855\nDepends: libc6 (>= 2.34)\nRecommends: zfsutils-linux, openssh-client\nDescription: Explore and manage ZFS space usage: datasets, snapshots, quotas and\n reservations\n zspace shows where the space of ZFS pools goes: per dataset the live data,\n space held by snapshots (unique to one snapshot vs. shared by several),\n children and reservations, with an exact \"what would deleting these snapshots\n free\" calculation. It can create and destroy snapshots and set quotas and\n reservations after a dry-run preview, locally or on remote hosts over ssh. This\n package has the CLI and the terminal UI.",
+  "md5": "3fdd3d789db17b6636b0e67edce05f4d",
+  "sha1": "11315b18c2cad7ecea521c1302262861b2e08b4d",
+  "sha256": "89e96dadd39581b723388bb2c125345eff2127916f78b6ebd4bd199eaca57406",
+  "size": 624408
  }
 }
