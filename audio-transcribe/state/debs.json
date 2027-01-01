@@ -5,5 +5,12 @@
   "sha1": "372bc090f6b15ce94b0ec99347a80b44dd621e5b",
   "sha256": "05dbae8af15fbc32428eebfcb85cb0d78da44def43a6ca835be4e608d9bb1d2a",
   "size": 168376580
+ },
+ "linuxrrze/audio-transcribe/releases/download/v0.2.0/transcribe_0.2.0_amd64.deb": {
+  "control": "Package: transcribe\nVersion: 0.2.0\nArchitecture: amd64\nMaintainer: Marcel Ritter <marcel+it+github@linux-ng.de>\nInstalled-Size: 629053\nDepends: libc6 (>= 2.39), libegl1, libgl1, libdrm2, libxcb1, libxcb-cursor0,\n libxcb-icccm4, libxcb-image0, libxcb-keysyms1, libxcb-render0, libxcb-render-util0,\n libxcb-shape0, libxcb-util1, libxrandr2, libwayland-client0, libwayland-cursor0,\n libwayland-egl1\nRecommends: pulseaudio-utils\nConflicts: transifex-client\nSection: sound\nPriority: optional\nHomepage: https://github.com/linuxrrze/audio-transcribe\nDescription: local live audio transcription with speaker identification\n Transcribe turns speech from microphones, system audio (calls) or audio\n files into text, entirely on this computer. It labels who spoke, recognises\n known people again across sessions by their voiceprints, and exports\n transcripts as text, Markdown, SRT/VTT subtitles or JSON.\n .\n It provides the tx command and the Transcribe desktop app (tx-gui). Speech\n models are downloaded on first use.",
+  "md5": "8694faa4f180d01dc6627b25c87349e7",
+  "sha1": "6aa822de047d6078c8d938c4b9f3af152e73f435",
+  "sha256": "5d94f17677d5feff18d96cdc27a33f1fcfac4e8f4b7ecc47ac0e158e4b59ed68",
+  "size": 168517076
  }
 }
