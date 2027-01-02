@@ -40,16 +40,22 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
-Then add the repositories you want. For each, replace `<repo>` with its name:
+Then add the repositories you want. For each, set the shell variable `REPO` to its name:
 
 - external: `zoom`, `solidcraft`, `mailcraft`, `rustdesk` or `rustdesk-server`
 - my own: `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe`,
   `erechnungs-tools`, `pixelplastik` or `sucheule`
 
 ```sh
-sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
+REPO=zoom
+```
+
+The following commands can then be copied as they are:
+
+```sh
+sudo tee "/etc/apt/sources.list.d/${REPO}.sources" <<EOF
 Types: deb
-URIs: mirror+https://linuxrrze.github.io/deb-repos/<repo>/mirrors.txt
+URIs: mirror+https://linuxrrze.github.io/deb-repos/${REPO}/mirrors.txt
 Suites: stable
 Components: main
 Architectures: $(dpkg --print-architecture)
@@ -123,9 +129,11 @@ My own projects:
 
 ## Removal
 
+With `REPO` set as above:
+
 ```sh
 sudo apt remove <packages>
-sudo rm /etc/apt/sources.list.d/<repo>.sources
+sudo rm "/etc/apt/sources.list.d/${REPO}.sources"
 sudo rm /etc/apt/keyrings/deb-repos.asc      # once no repository uses it anymore
 sudo apt update
 ```
