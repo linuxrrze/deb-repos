@@ -2,11 +2,18 @@
 
 APT repositories for software that publishes `.deb` files:
 
+**External projects**, made by others and only mirrored here (unofficial):
+
 | Repository   | Packages                                                     | Architectures          | .deb files served from |
 |--------------|--------------------------------------------------------------|------------------------|------------------------|
 | `zoom`       | the [Zoom](https://zoom.us) desktop client (`zoom`)          | amd64                  | `cdn.zoom.us`          |
 | `solidcraft` | [SolidCraft](https://github.com/tangency-labs/solidcraft), parametric 3D CAD (`solidcraft`) | amd64, arm64 | its GitHub releases |
 | `mailcraft`  | [MailCraft](https://github.com/UCSLabs/mailcraft), mail, calendar and contacts for Microsoft 365, Outlook.com and IMAP (`mailcraft`) | amd64, arm64 | its GitHub releases |
+
+**My own projects** ([linuxrrze](https://github.com/linuxrrze)):
+
+| Repository   | Packages                                                     | Architectures          | .deb files served from |
+|--------------|--------------------------------------------------------------|------------------------|------------------------|
 | `pkcs-manager` | [PKCS#11 Manager](https://github.com/linuxrrze/pkcs-manager), a graphical manager for certificates and keys on PKCS#11 tokens and HSMs (`pkcs11-manager`) | amd64, arm64 | its GitHub releases |
 | `zfs-space`  | [zspace](https://github.com/linuxrrze/zfs-space), a ZFS space explorer and manager (`zspace`: CLI and terminal UI, `zspace-gui`: with desktop GUI) | amd64, arm64 | its GitHub releases |
 | `fast-rdp-server` | [fast-rdp-server](https://github.com/linuxrrze/fast-rdp-server), a multi-user RDP terminal server (`fastrdp-server`, `fastrdp-webgate` and their parts) for Debian 13 and Ubuntu 26.04 | amd64 | its GitHub releases |
@@ -17,44 +24,6 @@ APT repositories for software that publishes `.deb` files:
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
 All repositories are signed with the same key.
-
-> [!NOTE]
-> `lookout` ([gavindi/lookout](https://github.com/gavindi/lookout)) and `mailcraft-zidan`
-> ([ZIDAN44/mailcraft](https://github.com/ZIDAN44/mailcraft)) are no longer mirrored here. If you used one of them,
-> remove its source, otherwise `apt update` reports an error. The installed program stays, but gets no more updates
-> from here:
->
-> ```sh
-> sudo rm /etc/apt/sources.list.d/lookout.sources            # or mailcraft-zidan.sources
-> sudo apt update
-> ```
->
-> `mailcraft` is [UCSLabs/mailcraft](https://github.com/UCSLabs/mailcraft), a different program than ZIDAN44's, but
-> its package has the same name and lower version numbers. If you have ZIDAN44's installed (from `mailcraft-zidan`, or
-> from `mailcraft`, which briefly mirrored it on November 27, 2026), apt won't switch to the UCSLabs one by itself:
->
-> ```sh
-> apt list -a mailcraft                                  # pick the newest UCSLabs version, e.g. 0.19.0-1
-> sudo apt install --allow-downgrades mailcraft=0.19.0-1
-> ```
-
-> [!NOTE]
-> The storytold / ArtCraft "Craft" apps used to be mirrored here as `storytold`. Their official APT repository
-> (<https://getartcraft.com/linux>) has the same packages (amd64, arm64, riscv64) and no longer makes apt
-> reinstall them on every upgrade ([storytold/artcraft-services#347](https://github.com/storytold/artcraft-services/issues/347)),
-> so `storytold` has been removed again. If you used it, switch to the official repository:
->
-> ```sh
-> sudo rm /etc/apt/sources.list.d/storytold.sources
-> sudo install -d -m 0755 /etc/apt/keyrings
-> sudo curl -fsSLo /etc/apt/keyrings/artcraft.gpg https://getartcraft.com/keys/artcraft.gpg
-> sudo chmod 644 /etc/apt/keyrings/artcraft.gpg
-> sudo curl -fsSLo /etc/apt/sources.list.d/artcraft.sources https://getartcraft.com/apt/artcraft.sources
-> sudo apt update
-> ```
->
-> The packages keep their names there (ArtCraft Studio is `art-craft` in both), so installed apps simply get
-> their updates from the official repository.
 
 # Installation
 
@@ -67,8 +36,10 @@ sudo curl -fsSLo /etc/apt/keyrings/deb-repos.asc https://linuxrrze.github.io/deb
 
 Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.asc`.
 
-Then add the repositories you want. For each, replace `<repo>` with `zoom`, `solidcraft`, `mailcraft`,
-`pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe` or `erechnungs-tools`:
+Then add the repositories you want. For each, replace `<repo>` with its name:
+
+- external: `zoom`, `solidcraft` or `mailcraft`
+- my own: `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe` or `erechnungs-tools`
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -88,9 +59,13 @@ Then install:
 
 ```sh
 sudo apt update
+
+# External projects
 sudo apt install zoom                                # zoom
 sudo apt install solidcraft                          # solidcraft
 sudo apt install mailcraft                           # mailcraft
+
+# My own projects
 sudo apt install pkcs11-manager                      # pkcs-manager (Debian 13, Ubuntu 24.04 or newer)
 sudo apt install zspace                              # zfs-space, or zspace-gui for the desktop GUI
 sudo apt install fastrdp-server                      # fast-rdp-server
@@ -100,10 +75,11 @@ sudo apt install erechnung                           # erechnungs-tools
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
-unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are `zoom-ubuntu-repo`,
-`solidcraft-mirror`, `mailcraft-mirror`,
-`pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror`,
-`audio-transcribe-mirror` and `erechnungs-tools-mirror`.
+unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are:
+
+- external: `zoom-ubuntu-repo`, `solidcraft-mirror` and `mailcraft-mirror`
+- my own: `pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror`,
+  `audio-transcribe-mirror` and `erechnungs-tools-mirror`
 
 ## Older versions
 
@@ -115,9 +91,14 @@ sudo apt install solidcraft=0.25.0-1     # install a specific version
 sudo apt-mark hold solidcraft            # keep it from being upgraded (undo with apt-mark unhold)
 ```
 
+External projects:
+
 - `zoom`: the 10 newest Zoom versions when the repository started, plus every release since.
 - `solidcraft`: the last 10 versions.
 - `mailcraft`: the last 5 versions.
+
+My own projects:
+
 - `pkcs-manager`: the last 5 versions.
 - `zfs-space`: the last 5 versions.
 - `fast-rdp-server`: the last 5 versions of each package.
@@ -200,7 +181,8 @@ APT repository. `slim-scan` only has `Architecture: all` packages; they are publ
 
 To add another project that publishes `.deb` files with its GitHub releases, add a step like the `solidcraft`
 one to the workflow, its `<name>/state/debs.json` to the `git add` line and the path triggers, and the name to
-the completeness check.
+the completeness check. In this README and in the workflow's header, list it under the external projects or under
+my own ones.
 
 Dependencies: `python3` (stdlib only), `dpkg` (for `dpkg-deb`), `gpg`. Nothing from PyPI.
 
@@ -328,9 +310,9 @@ See [zoom/README.md](zoom/README.md#self-hosted-repository).
 
 # Caveats
 
-- These are unofficial repositories. You're trusting the vendors' downloads (checksums only show the file
-  arrived intact; Zoom's packages are additionally signed by Zoom), and you trust the signing key of this
-  repository.
+- The repositories of the external projects are unofficial. You're trusting the vendors' downloads (checksums only
+  show the file arrived intact; Zoom's packages are additionally signed by Zoom).
+- For all repositories, you trust the signing key of this repository.
 - The SolidCraft and MailCraft packages' `Depends` fields target recent distros (e.g. `libc6 >= 2.35`, i.e.
   Ubuntu 22.04 / Debian 12 or newer). On older systems apt will refuse to install them.
 - A newer version that is still marked as a prerelease on GitHub (e.g. SolidCraft's nightlies) isn't picked up.

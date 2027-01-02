@@ -3,9 +3,12 @@ name: Update repositories
 # Adds new releases to the APT repositories, then rebuilds, signs and
 # publishes their indexes to GitHub Pages, one directory each:
 #
+# External projects:
 #   zoom/        Zoom client, .debs served from cdn.zoom.us
 #   solidcraft/  SolidCraft, .debs served from its GitHub releases
 #   mailcraft/   MailCraft (UCSLabs), .debs served from its GitHub releases
+#
+# My own projects (github.com/linuxrrze):
 #   pkcs-manager/  PKCS#11 Manager, .debs served from its GitHub releases
 #   zfs-space/   zspace, .debs served from its GitHub releases
 #   fast-rdp-server/  fast-rdp-server, .debs served from its GitHub releases
