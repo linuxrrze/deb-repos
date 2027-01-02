@@ -21,6 +21,7 @@ APT repositories for software that publishes `.deb` files:
 | `audio-transcribe` | [audio-transcribe](https://github.com/linuxrrze/audio-transcribe) (`transcribe`) | amd64 | its GitHub releases |
 | `erechnungs-tools` | [erechnung](https://github.com/linuxrrze/erechnungs-tools), views, validates and repairs e-invoices: XRechnung, ZUGFeRD/Factur-X, Peppol BIS (`erechnung`) | amd64, arm64 | its GitHub releases |
 | `pixelplastik` | [Pixelplastik](https://github.com/linuxrrze/pixelplastik), makes textured 3D models from photos (`pixelplastik`) | amd64, arm64 | its GitHub releases |
+| `sucheule`   | [sucheule](https://github.com/linuxrrze/sucheule), one search for files, Nextcloud, mail and Matrix chats (empty until its first release) | amd64, arm64 | its GitHub releases |
 
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
@@ -41,7 +42,7 @@ Then add the repositories you want. For each, replace `<repo>` with its name:
 
 - external: `zoom`, `solidcraft` or `mailcraft`
 - my own: `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe`,
-  `erechnungs-tools` or `pixelplastik`
+  `erechnungs-tools`, `pixelplastik` or `sucheule`
 
 ```sh
 sudo tee /etc/apt/sources.list.d/<repo>.sources <<EOF
@@ -75,6 +76,7 @@ sudo apt install slim-scan-gui                       # slim-scan, or slim-scan f
 sudo apt install transcribe                          # audio-transcribe
 sudo apt install erechnung                           # erechnungs-tools
 sudo apt install pixelplastik                        # pixelplastik (Debian 13, Ubuntu 24.04 or newer)
+sudo apt install sucheule                            # sucheule, once it has a release
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
@@ -82,7 +84,8 @@ unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrade
 
 - external: `zoom-ubuntu-repo`, `solidcraft-mirror` and `mailcraft-mirror`
 - my own: `pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror`,
-  `audio-transcribe-mirror`, `erechnungs-tools-mirror` and `pixelplastik-mirror`
+  `audio-transcribe-mirror`, `erechnungs-tools-mirror`, `pixelplastik-mirror` and
+  `sucheule-mirror`
 
 ## Older versions
 
@@ -109,6 +112,7 @@ My own projects:
 - `audio-transcribe`: the last 5 versions.
 - `erechnungs-tools`: the last 5 versions.
 - `pixelplastik`: the last 5 versions.
+- `sucheule`: the last 5 versions.
 
 ## Removal
 
@@ -133,7 +137,8 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
   audio-transcribe/state/debs.json   github-apt-mirror.py (audio-transcribe) slim-scan/  mirrors.txt, dists/stable/...
   erechnungs-tools/state/debs.json   github-apt-mirror.py (erechnungs-tools) audio-transcribe/ mirrors.txt, dists/stable/...
   pixelplastik/state/debs.json       github-apt-mirror.py (pixelplastik)    erechnungs-tools/ mirrors.txt, dists/stable/...
-                               ◀──   commit new index entries              pixelplastik/ mirrors.txt, dists/stable/...
+  sucheule/state/debs.json           github-apt-mirror.py (sucheule)        pixelplastik/ mirrors.txt, dists/stable/...
+                               ◀──   commit new index entries              sucheule/    mirrors.txt, dists/stable/...
 ```
 
 - Each `mirrors.txt` is a list for apt's `mirror+` method: index files are fetched from GitHub Pages
@@ -176,9 +181,9 @@ only looking at the latest one every 3 hours could miss some. `mailcraft` uses
 `pkcs-manager` uses `--org linuxrrze --repos pkcs-manager --releases 5 --keep 5 --assets '\.deb13_'`: its releases
 have one build for Debian 13 and one for Ubuntu 26.04. Only the Debian one is indexed, as it runs on both; the
 Ubuntu one has the higher version number (`~ubuntu26.04`), but needs a newer libc6 than Debian 13 has.
-`pixelplastik` is indexed the same way.
-`zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, an
-empty index is published as long as there is no release.
+`pixelplastik` is indexed the same way, and `sucheule` leaves out builds for Ubuntu, if there are any.
+`zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, as
+also for `sucheule`, an empty index is published as long as there is no release.
 
 `fast-rdp-server` is indexed twice into the same `--out`, with `--suite trixie` for the `.deb13` builds and
 `--suite resolute` for the `.ubuntu26.04` ones, as they need different library versions. Each suite has its own
