@@ -15,6 +15,7 @@ name: Update repositories
 #   slim-scan/   Slim Scan, .debs served from its GitHub releases
 #   audio-transcribe/  audio-transcribe, .debs served from its GitHub releases
 #   erechnungs-tools/  erechnung, .debs served from its GitHub releases
+#   pixelplastik/  Pixelplastik, .debs served from its GitHub releases
 #
 # Only the index entries are committed back to this repository (zoom/versions.txt,
 # zoom/stanzas/, */state*/debs.json), the .deb files are never stored.
@@ -35,6 +36,7 @@ on:
       - 'slim-scan/state/debs.json'
       - 'audio-transcribe/state/debs.json'
       - 'erechnungs-tools/state/debs.json'
+      - 'pixelplastik/state/debs.json'
       - 'zoom/versions.txt'
       - 'zoom/versions-skipped.txt'
       - 'zoom/stanzas/**'
@@ -214,6 +216,21 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
+      - id: pixelplastik
+        name: 'pixelplastik: index new releases'
+        run: |
+          # As for pkcs-manager: only index the build for Debian 13, it runs on Ubuntu 24.04 and newer too
+          result=0
+          ./github-apt-mirror.py --org linuxrrze --repos pixelplastik --name pixelplastik \
+              --releases 5 --keep 5 --arch amd64 arm64 --assets '\.deb13_' \
+              --out public/pixelplastik --state pixelplastik/state \
+              --remote-debs "${{ steps.pages.outputs.base_url }}/pixelplastik/" --gpg-key "$KEY_ID" \
+              2> >(tee "$RUNNER_TEMP/pixelplastik.log" >&2) || result=$?
+          echo "result=$result" >> "$GITHUB_OUTPUT"
+          awk '/^fetch / {print $2, $3}' "$RUNNER_TEMP/pixelplastik.log" | sort -u >> "$RUNNER_TEMP/added"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
       - name: Commit the new index entries
         run: |
           git config user.name 'github-actions[bot]'
@@ -221,7 +238,7 @@ jobs:
           git add zoom/versions.txt zoom/stanzas/ solidcraft/state/debs.json mailcraft/state/debs.json \
             pkcs-manager/state/debs.json zfs-space/state/debs.json \
             fast-rdp-server/state-*/debs.json slim-scan/state/debs.json audio-transcribe/state/debs.json \
-            erechnungs-tools/state/debs.json
+            erechnungs-tools/state/debs.json pixelplastik/state/debs.json
           if ! git diff --cached --quiet; then
             added=$(paste -sd, "$RUNNER_TEMP/added" | sed 's/,/, /g')
             if [ -n "$added" ]; then
@@ -242,7 +259,7 @@ jobs:
       - id: complete
         run: |
           for suite in {zoom,solidcraft,mailcraft,pkcs-manager,zfs-space}/dists/stable \
-                       fast-rdp-server/dists/{trixie,resolute} {slim-scan,audio-transcribe,erechnungs-tools}/dists/stable; do
+                       fast-rdp-server/dists/{trixie,resolute} {slim-scan,audio-transcribe,erechnungs-tools,pixelplastik}/dists/stable; do
             if [ ! -f "public/$suite/InRelease" ]; then
               echo "::error::public/$suite has no signed index, not deploying"
               exit 1
@@ -276,7 +293,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
       - name: Report failures
-        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.pkcs-manager.outputs.result != '0' || steps.zfs-space.outputs.result != '0' || steps.fast-rdp-server.outputs.result != '0' || steps.slim-scan.outputs.result != '0' || steps.audio-transcribe.outputs.result != '0' || steps.erechnungs-tools.outputs.result != '0'
+        if: steps.zoom.outputs.result != '0' || steps.solidcraft.outputs.result != '0' || steps.mailcraft.outputs.result != '0' || steps.pkcs-manager.outputs.result != '0' || steps.zfs-space.outputs.result != '0' || steps.fast-rdp-server.outputs.result != '0' || steps.slim-scan.outputs.result != '0' || steps.audio-transcribe.outputs.result != '0' || steps.erechnungs-tools.outputs.result != '0' || steps.pixelplastik.outputs.result != '0'
         run: |
           case "${{ steps.zoom.outputs.result }}" in
             0) ;;
@@ -307,5 +324,8 @@ jobs:
           fi
           if [ "${{ steps.erechnungs-tools.outputs.result }}" != 0 ]; then
             echo "::error::Some erechnungs-tools releases couldn't be indexed, see the lines starting with 'error' in the 'erechnungs-tools' step"
+          fi
+          if [ "${{ steps.pixelplastik.outputs.result }}" != 0 ]; then
+            echo "::error::Some pixelplastik releases couldn't be indexed, see the lines starting with 'error' in the 'pixelplastik' step"
           fi
           exit 1
