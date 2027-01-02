@@ -9,6 +9,8 @@ APT repositories for software that publishes `.deb` files:
 | `zoom`       | the [Zoom](https://zoom.us) desktop client (`zoom`)          | amd64                  | `cdn.zoom.us`          |
 | `solidcraft` | [SolidCraft](https://github.com/tangency-labs/solidcraft), parametric 3D CAD (`solidcraft`) | amd64, arm64 | its GitHub releases |
 | `mailcraft`  | [MailCraft](https://github.com/UCSLabs/mailcraft), mail, calendar and contacts for Microsoft 365, Outlook.com and IMAP (`mailcraft`) | amd64, arm64 | its GitHub releases |
+| `rustdesk`   | the [RustDesk](https://github.com/rustdesk/rustdesk) remote desktop client (`rustdesk`) | amd64, arm64, armhf, riscv64 | its GitHub releases |
+| `rustdesk-server` | the self-hosted [RustDesk server](https://github.com/rustdesk/rustdesk-server) (`rustdesk-server-hbbs`: ID server, `rustdesk-server-hbbr`: relay, `rustdesk-server-utils`: tools) | amd64, arm64, armhf, i386 | its GitHub releases |
 
 **My own projects** ([linuxrrze](https://github.com/linuxrrze)):
 
@@ -21,7 +23,7 @@ APT repositories for software that publishes `.deb` files:
 | `audio-transcribe` | [audio-transcribe](https://github.com/linuxrrze/audio-transcribe) (`transcribe`) | amd64 | its GitHub releases |
 | `erechnungs-tools` | [erechnung](https://github.com/linuxrrze/erechnungs-tools), views, validates and repairs e-invoices: XRechnung, ZUGFeRD/Factur-X, Peppol BIS (`erechnung`) | amd64, arm64 | its GitHub releases |
 | `pixelplastik` | [Pixelplastik](https://github.com/linuxrrze/pixelplastik), makes textured 3D models from photos (`pixelplastik`) | amd64, arm64 | its GitHub releases |
-| `sucheule`   | [sucheule](https://github.com/linuxrrze/sucheule), one search for files, Nextcloud, mail and Matrix chats (empty until its first release) | amd64, arm64 | its GitHub releases |
+| `sucheule`   | [sucheule](https://github.com/linuxrrze/sucheule), one search for files, Nextcloud, mail and Matrix chats (`sucheule`), also as a central server for organisations (`sucheule-server`) | amd64, arm64 | its GitHub releases |
 
 GitHub Actions builds the signed indexes and publishes them on GitHub Pages, one directory per repository.
 The `.deb` files are **not** copied: apt downloads them directly from where the vendor publishes them.
@@ -40,7 +42,7 @@ Check the key before trusting it: `gpg --show-keys /etc/apt/keyrings/deb-repos.a
 
 Then add the repositories you want. For each, replace `<repo>` with its name:
 
-- external: `zoom`, `solidcraft` or `mailcraft`
+- external: `zoom`, `solidcraft`, `mailcraft`, `rustdesk` or `rustdesk-server`
 - my own: `pkcs-manager`, `zfs-space`, `fast-rdp-server`, `slim-scan`, `audio-transcribe`,
   `erechnungs-tools`, `pixelplastik` or `sucheule`
 
@@ -67,6 +69,8 @@ sudo apt update
 sudo apt install zoom                                # zoom
 sudo apt install solidcraft                          # solidcraft
 sudo apt install mailcraft                           # mailcraft
+sudo apt install rustdesk                            # rustdesk
+sudo apt install rustdesk-server-hbbs rustdesk-server-hbbr   # rustdesk-server
 
 # My own projects
 sudo apt install pkcs11-manager                      # pkcs-manager (Debian 13, Ubuntu 24.04 or newer)
@@ -76,13 +80,14 @@ sudo apt install slim-scan-gui                       # slim-scan, or slim-scan f
 sudo apt install transcribe                          # audio-transcribe
 sudo apt install erechnung                           # erechnungs-tools
 sudo apt install pixelplastik                        # pixelplastik (Debian 13, Ubuntu 24.04 or newer)
-sudo apt install sucheule                            # sucheule, once it has a release
+sudo apt install sucheule                            # sucheule, or sucheule-server for the central server
 ```
 
 A package that was installed by hand from a downloaded `.deb` has the same name, so `apt upgrade` (or
 unattended-upgrades) now keeps it up to date. The Origins for unattended-upgrades are:
 
-- external: `zoom-ubuntu-repo`, `solidcraft-mirror` and `mailcraft-mirror`
+- external: `zoom-ubuntu-repo`, `solidcraft-mirror`, `mailcraft-mirror`, `rustdesk-mirror` and
+  `rustdesk-server-mirror`
 - my own: `pkcs-manager-mirror`, `zfs-space-mirror`, `fast-rdp-server-mirror`, `slim-scan-mirror`,
   `audio-transcribe-mirror`, `erechnungs-tools-mirror`, `pixelplastik-mirror` and
   `sucheule-mirror`
@@ -102,6 +107,8 @@ External projects:
 - `zoom`: the 10 newest Zoom versions when the repository started, plus every release since.
 - `solidcraft`: the last 10 versions.
 - `mailcraft`: the last 5 versions.
+- `rustdesk`: the last 5 versions.
+- `rustdesk-server`: the last 5 versions, starting with 1.1.15.
 
 My own projects:
 
@@ -130,15 +137,17 @@ github.com/linuxrrze/deb-repos      GitHub Actions, every 3 hours        GitHub 
   zoom/  stanzas, versions.txt  ──▶  zoom/scripts/add-new-versions.sh ──▶   deb-repos.asc
   solidcraft/state/debs.json         github-apt-mirror.py (solidcraft)      zoom/        mirrors.txt, dists/stable/...
   mailcraft/state/debs.json          github-apt-mirror.py (mailcraft)       solidcraft/  mirrors.txt, dists/stable/...
-  pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    mailcraft/   mirrors.txt, dists/stable/...
+  rustdesk/state/debs.json           github-apt-mirror.py (rustdesk)        mailcraft/   mirrors.txt, dists/stable/...
+  rustdesk-server/state/debs.json    github-apt-mirror.py (rustdesk-server) rustdesk/    mirrors.txt, dists/stable/...
+  pkcs-manager/state/debs.json       github-apt-mirror.py (pkcs-manager)    rustdesk-server/ mirrors.txt, dists/stable/...
   zfs-space/state/debs.json          github-apt-mirror.py (zfs-space)       pkcs-manager/ mirrors.txt, dists/stable/...
   fast-rdp-server/state-*/debs.json  github-apt-mirror.py (fast-rdp-server) zfs-space/   mirrors.txt, dists/stable/...
   slim-scan/state/debs.json          github-apt-mirror.py (slim-scan)       fast-rdp-server/ mirrors.txt, dists/{trixie,resolute}/...
-  audio-transcribe/state/debs.json   github-apt-mirror.py (audio-transcribe) slim-scan/  mirrors.txt, dists/stable/...
+  audio-transcribe/state/debs.json   github-apt-mirror.py (audio-transcribe) slim-scan/   mirrors.txt, dists/stable/...
   erechnungs-tools/state/debs.json   github-apt-mirror.py (erechnungs-tools) audio-transcribe/ mirrors.txt, dists/stable/...
   pixelplastik/state/debs.json       github-apt-mirror.py (pixelplastik)    erechnungs-tools/ mirrors.txt, dists/stable/...
   sucheule/state/debs.json           github-apt-mirror.py (sucheule)        pixelplastik/ mirrors.txt, dists/stable/...
-                               ◀──   commit new index entries              sucheule/    mirrors.txt, dists/stable/...
+                               ◀──   commit new index entries               sucheule/    mirrors.txt, dists/stable/...
 ```
 
 - Each `mirrors.txt` is a list for apt's `mirror+` method: index files are fetched from GitHub Pages
@@ -178,12 +187,17 @@ The release file names (`app-1.0-linux-<arch>.deb`, or Debian style `app_1.0_<ar
 only looking at the latest one every 3 hours could miss some. `mailcraft` uses
 `--org UCSLabs --repos mailcraft --releases 5 --keep 5`.
 
+`rustdesk` uses `--org rustdesk --repos rustdesk --releases 5 --keep 5` and an `--assets` filter: the builds with the
+older Sciter interface have the same package name and version as the normal ones, so only the one for armhf is indexed,
+which has no other. `rustdesk-server` uses `--org rustdesk --repos rustdesk-server --releases 2 --keep 5`, as releases
+before 1.1.15 have no published checksums.
+
 `pkcs-manager` uses `--org linuxrrze --repos pkcs-manager --releases 5 --keep 5 --assets '\.deb13_'`: its releases
 have one build for Debian 13 and one for Ubuntu 26.04. Only the Debian one is indexed, as it runs on both; the
 Ubuntu one has the higher version number (`~ubuntu26.04`), but needs a newer libc6 than Debian 13 has.
 `pixelplastik` is indexed the same way, and `sucheule` leaves out builds for Ubuntu, if there are any.
-`zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, as
-also for `sucheule`, an empty index is published as long as there is no release.
+`zfs-space` uses `--org linuxrrze --repos zfs-space --releases 5 --keep 5 --arch amd64 arm64`; with `--arch`, an
+empty index is published as long as there is no release.
 
 `fast-rdp-server` is indexed twice into the same `--out`, with `--suite trixie` for the `.deb13` builds and
 `--suite resolute` for the `.ubuntu26.04` ones, as they need different library versions. Each suite has its own
