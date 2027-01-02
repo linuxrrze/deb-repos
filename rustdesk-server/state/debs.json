@@ -1,0 +1,170 @@
+{
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbr_1.1.15_amd64.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 3345\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "3f53f5d2fe79b8467a5d8c6c12b373d4",
+  "sha1": "835cc00785da605d824a929b87dac8d025efa561",
+  "sha256": "c4acd05e1c4b62c9d1b6c589d82efd20fa22b9f4493007bc5809104a93f330f8",
+  "size": 1403898
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbr_1.1.15_arm64.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2640\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "98123bc95160c0aa2df6ac0b1791b4aa",
+  "sha1": "59fccb8859d3f80445f86219b6bccd04c2985cbb",
+  "sha256": "23aacbc6ec399f4d5211392243fd4da87e624e9c7b2dd16d20da67cf505951b9",
+  "size": 1258506
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbr_1.1.15_armhf.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2682\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "2ba5ad9b4599f9c0abea2da31a87a7c2",
+  "sha1": "8c323a01efd61b95c2385df2d3f15b73353d5a07",
+  "sha256": "ceb9c2e4eec8d5d7c9dffd9ac2268d0720d375c168b186d9d94e9cffd00f9645",
+  "size": 1308042
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbr_1.1.15_i386.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2838\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "dfcf1af87783586f1bbdfa0e22c11597",
+  "sha1": "d2e5495130ad030fd58e4eaea9ea62faec0ddd17",
+  "sha256": "4157ccc7c32394a6f32e8e04a19fd263dad096a59ee791f80d3dd9fd9a87e3f7",
+  "size": 1367286
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbs_1.1.15_amd64.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 9515\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "8a51f113e95c806f0d805555bb2c1a61",
+  "sha1": "02073c3ea0efb943cdd28d748802e6edfeff0a54",
+  "sha256": "332cace10c8df6db0849fc2443fb116bfcb688f8e288f592733b2e17deb5b600",
+  "size": 4314854
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbs_1.1.15_arm64.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 7651\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "d3ac8e4642f88caeb95571667ad9fa36",
+  "sha1": "6a1e9125627ecddb6befa0b8c577b691e61ae4f0",
+  "sha256": "33c325cf20cd1df76cf5a7ffe4edb1eaae6c1bd61065c54ab6531946e12cbdcc",
+  "size": 3962604
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbs_1.1.15_armhf.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 7054\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "1a34c235ce89ddb7e34a88ed102a1ed7",
+  "sha1": "e956299cbc6e094fa19f8b79fc6eb45083b386bf",
+  "sha256": "2a56735e46db511ecf1fd98e28fd92a5003193879fc54e3eb68efcfacce1e82f",
+  "size": 3775672
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-hbbs_1.1.15_i386.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 8214\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "9c43a578eb4ce99156b2ffe4e0da7b86",
+  "sha1": "d0e9c14c8fd900f3f755babe64dfa3e0d8d49d66",
+  "sha256": "6f992d2290509a08d703e3e71b9740f8b35633b096510b634d98e6659cb06b53",
+  "size": 4100954
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-utils_1.1.15_amd64.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 605\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "4e1e512b271cc9f005b2522e3f8faf66",
+  "sha1": "e06258b6712f9687b2dabbcd13c6705a39ac2116",
+  "sha256": "c36d3874f2d98d7c83c2ab0de10a4244dee7ddee1caca135f658e699e0f0613d",
+  "size": 314122
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-utils_1.1.15_arm64.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 548\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "d93e6b144b0819539b8941a6d7386db5",
+  "sha1": "2a03f94dd73107bb68379d3e84c95f872d52d122",
+  "sha256": "377e9dfeb152780f9d726fbae034c47c9b13fe97cebfecbd7b9cd1bf1f833136",
+  "size": 303250
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-utils_1.1.15_armhf.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 519\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "1e9317aa06943ed22ff2530a2fad233a",
+  "sha1": "65cec4b4f211d87aac748911968c88e07f9ab34e",
+  "sha256": "e632b57c107845bc343aad0e3626a788fbe61987f74510676e4c53df069f03fa",
+  "size": 306390
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.15/rustdesk-server-utils_1.1.15_i386.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.15\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 643\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "04e0fdaaf347f6ff7b5daac295f5ca7e",
+  "sha1": "2b3514a498dd575e9c437271ddcb9fef1b28ae4f",
+  "sha256": "5afa02cac2c1ac7f0ae9870d898434bff30b1fcf3833c29698eb6d431a8e2d75",
+  "size": 342948
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbr_1.1.16_amd64.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 3345\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "44f5dd6bbcba16b1d6eea38457091052",
+  "sha1": "c3bd1e5887ddca4eab44eb93808bf500143ac437",
+  "sha256": "e829f6ed12a5c3d2cede949bffff1821593f7da4df4f32fb483ea4c7440ed360",
+  "size": 1403772
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbr_1.1.16_arm64.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2640\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "9831356b3f0a7271a6ae1126597a2ebf",
+  "sha1": "2d2714f4f1e94e33884bab4a1968665f9fc51500",
+  "sha256": "b416c1bff182b6ae41a170ded92fbe9970d6ebc72439787ff324a381bd2701ed",
+  "size": 1258142
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbr_1.1.16_armhf.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2682\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "80dd817577f30b17e83df16e97e05fe9",
+  "sha1": "4a253c05d825db43b7150006ea18d44b4b71429d",
+  "sha256": "1c3ea983226bb14e12313c3963c3bcd8d8f586fbcd5a4f19aa97c6d58fdc2b9a",
+  "size": 1308396
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbr_1.1.16_i386.deb": {
+  "control": "Package: rustdesk-server-hbbr\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 2838\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the RustDesk relay server.",
+  "md5": "d568ab4ba9564f2065fe3db5def87832",
+  "sha1": "dd3074cec957e945905e9b3d1276eb4a23e522b0",
+  "sha256": "b71899ec2ebb0940fefbab63bff5e7d6abcd7e3cec664dbd9a3a6cdd5ae91935",
+  "size": 1367344
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbs_1.1.16_amd64.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 9503\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "60c97c78a93c6de5919297b158eaddf9",
+  "sha1": "8a9cd8ebc2d85f79bc18d175c930be58e10576ef",
+  "sha256": "7d007f6cc9392b94d3b2d545b288299c1cabced9aeee20e1319cf703fc4a2904",
+  "size": 4308148
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbs_1.1.16_arm64.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 7639\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "de7594378a8dec0ca4de76a85ad9a625",
+  "sha1": "955e5f8d4b1862124906448c8a2a49e7c5c4d907",
+  "sha256": "ba1e38e48533a9381e4974d08b5ea9e032663205667171d7eea4c489daf6ac84",
+  "size": 3958190
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbs_1.1.16_armhf.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 7038\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "bc1936000deb9c3aef5e7597f8afe3e2",
+  "sha1": "62f11328aff07a3fb15dd2dd51db5d04ebb0fd5f",
+  "sha256": "08fbfd544d5819f11868a3c3d9b5fbe88f9dbf99b6d9bb6409bda14eedaa4208",
+  "size": 3769774
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-hbbs_1.1.16_i386.deb": {
+  "control": "Package: rustdesk-server-hbbs\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 8198\nDepends: systemd\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.",
+  "md5": "a8158166182860fae854d84433d2b43a",
+  "sha1": "d898de17642fa70bd25eae33fda8d45e57deb299",
+  "sha256": "038acb90242b9a4b37c158afd654c211ebfb14f5d4b19fb5f6a76cc54c54fcd8",
+  "size": 4095180
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-utils_1.1.16_amd64.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: amd64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 605\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "f8845549c2f996d0d997f1c55b194c58",
+  "sha1": "22d4b3fd47fdfd6592e6c5bd88fce641eb996b7b",
+  "sha256": "ac4d76c44abe7dd699a7337e6335031b0a835751a33a436ed561b95a14d02f54",
+  "size": 314258
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-utils_1.1.16_arm64.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: arm64\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 548\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "622ebcbf3c81f04262b76b80dc5a87d9",
+  "sha1": "206e796021fe4196ff3af55d12688cef777b30bd",
+  "sha256": "f77cca20a51f0f1df8879708bff769d244b865e6b4fcd063b5db2d66169794a9",
+  "size": 303432
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-utils_1.1.16_armhf.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: armhf\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 519\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "289bf32ceee60411fbe2988a7a64a33f",
+  "sha1": "6f196538865cd31aaf0846c459cdafc7444100fa",
+  "sha256": "7c8d481283e5839575906c68ff99450d5fea69c91dec4e4cb29ac14de656ccc4",
+  "size": 306652
+ },
+ "rustdesk/rustdesk-server/releases/download/1.1.16/rustdesk-server-utils_1.1.16_i386.deb": {
+  "control": "Package: rustdesk-server-utils\nSource: rustdesk-server\nVersion: 1.1.16\nArchitecture: i386\nMaintainer: open-trade <info@rustdesk.com>\nInstalled-Size: 643\nSection: net\nPriority: optional\nHomepage: https://rustdesk.com/\nDescription: RustDesk server\n Self-host your own RustDesk server, it is free and open source.\n This package contains the rustdesk-utils binary.",
+  "md5": "0021b9b5ccdb69e13d0ddb2c826686b6",
+  "sha1": "83f59e0ce7cc19a578c08eba5eaf5d1219e0142c",
+  "sha256": "e9ef175f362aaec2401f35003191c8aa28599403b8ab561255e51b83fffe3c2d",
+  "size": 343144
+ }
+}
