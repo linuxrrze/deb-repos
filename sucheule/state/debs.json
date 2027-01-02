@@ -26,5 +26,33 @@
   "sha1": "291f330acde8a70f37c6a780ee5d33c4c4cd28bf",
   "sha256": "43f397123517f9679f664c81ea6d58f7fc4a7067ceb409abff9491dda2381b92",
   "size": 6649216
+ },
+ "linuxrrze/sucheule/releases/download/v0.1.1/sucheule-server_0.1.1.deb13_amd64.deb": {
+  "control": "Package: sucheule-server\nVersion: 0.1.1~deb13\nArchitecture: amd64\nSection: net\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 9909\nDepends: ca-certificates, libc6 (>= 2.39), sucheule (= 0.1.1~deb13)\nSuggests: postgresql\nDescription: Central sucheule index for an organisation\n Indexes group drives and shared Nextcloud folders for an organisation. Users\n search in the browser or on the command line, and find only what they may see.\n Needs PostgreSQL, OpenSearch and a single sign-on with OpenID Connect.",
+  "md5": "077e3c720e049ee4ff90be1df77df357",
+  "sha1": "6530896e4327ddf6f895c479bddb36dfccb91ba3",
+  "sha256": "96d2b04e39c7bf0c5f6996a5aa7fe7ac830fa592990e21ba2d250035abb89e6f",
+  "size": 2937292
+ },
+ "linuxrrze/sucheule/releases/download/v0.1.1/sucheule-server_0.1.1.deb13_arm64.deb": {
+  "control": "Package: sucheule-server\nVersion: 0.1.1~deb13\nArchitecture: arm64\nSection: net\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 8307\nDepends: ca-certificates, libc6 (>= 2.39), sucheule (= 0.1.1~deb13)\nSuggests: postgresql\nDescription: Central sucheule index for an organisation\n Indexes group drives and shared Nextcloud folders for an organisation. Users\n search in the browser or on the command line, and find only what they may see.\n Needs PostgreSQL, OpenSearch and a single sign-on with OpenID Connect.",
+  "md5": "fc62d68c980845091c5a103fff261b1f",
+  "sha1": "d0e659246ee719ff85bac9cd78f50ed579998a6a",
+  "sha256": "a0ead0495884064b3f94f5260aa8b206c94402aa97c791db232342118c7006ea",
+  "size": 2612396
+ },
+ "linuxrrze/sucheule/releases/download/v0.1.1/sucheule_0.1.1.deb13_amd64.deb": {
+  "control": "Package: sucheule\nVersion: 0.1.1~deb13\nArchitecture: amd64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 34027\nDepends: ca-certificates, libc6 (>= 2.34), libc6 (>= 2.38), libc6 (>= 2.39)\nSuggests: gnupg, gpgsm\nDescription: One search for files, Nextcloud, mail and Matrix chats\n Searches files, Nextcloud, mail and Matrix chats (Element), including PDF and\n office documents and attachments. The index is a file in the home directory,\n without a server. The same document is shown once, with all its places.",
+  "md5": "40083f936d65b1b643826ca327a651de",
+  "sha1": "ad718663bf0bbf6c2c0dad60f6563a3b5601b38a",
+  "sha256": "cf26245dbb76b8509929156986dabf6c03d3f4a8b5a6d55b66f4d74ccb65718b",
+  "size": 8747828
+ },
+ "linuxrrze/sucheule/releases/download/v0.1.1/sucheule_0.1.1.deb13_arm64.deb": {
+  "control": "Package: sucheule\nVersion: 0.1.1~deb13\nArchitecture: arm64\nSection: utils\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 28326\nDepends: ca-certificates, libc6 (>= 2.34), libc6 (>= 2.38), libc6 (>= 2.39)\nSuggests: gnupg, gpgsm\nDescription: One search for files, Nextcloud, mail and Matrix chats\n Searches files, Nextcloud, mail and Matrix chats (Element), including PDF and\n office documents and attachments. The index is a file in the home directory,\n without a server. The same document is shown once, with all its places.",
+  "md5": "cebb8ff0b227d44894824277637bd293",
+  "sha1": "77a87e38d1f25f907ef83aac7e22cd35306682c0",
+  "sha256": "561ee36287a90e533490b6413821938722672636376c290467a08e0416dc5906",
+  "size": 6613432
  }
 }
