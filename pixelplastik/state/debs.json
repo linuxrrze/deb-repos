@@ -54,5 +54,19 @@
   "sha1": "3599e10fe6d7fdad8b62b5cd0f6c14463c0b5eca",
   "sha256": "cd85752de3df14fc8a911ad581fa192feef718e8acc6cb250a833f9ae19a68ca",
   "size": 9150672
+ },
+ "linuxrrze/pixelplastik/releases/download/v0.1.4/pixelplastik_0.1.4.deb13_amd64.deb": {
+  "control": "Package: pixelplastik\nVersion: 0.1.4~deb13\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 34121\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
+  "md5": "19d752d26238f17bc2024246856cf4bc",
+  "sha1": "877f0ad287fac40fe16862dcf3b7768f3c36b3c5",
+  "sha256": "aec4e712ceb3b6cca69718baefe92a097dc7aee026b89a1bab3ee4a8835aa1b1",
+  "size": 10318400
+ },
+ "linuxrrze/pixelplastik/releases/download/v0.1.4/pixelplastik_0.1.4.deb13_arm64.deb": {
+  "control": "Package: pixelplastik\nVersion: 0.1.4~deb13\nArchitecture: arm64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 31081\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
+  "md5": "86c17c14481e8d6041516863c1c10e7e",
+  "sha1": "3ed637dc84cdd6a63398a04e987f65490c7cbefe",
+  "sha256": "8987b837838127b12394a3f2a18d43dbb39fdd6ee934b57c81a8f79e81e327cb",
+  "size": 9214064
  }
 }
