@@ -1,18 +1,4 @@
 {
- "UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-linux-aarch64.deb": {
-  "control": "Package: mailcraft\nVersion: 0.16.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: MailCraft maintainers <systems@ucscaregroup.co.uk>\nInstalled-Size: 113674\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, xdg-utils\nSuggests: gnome-keyring\nHomepage: https://github.com/UCSLabs/mailcraft\nDescription: Open-source, native mail, calendar, contacts and tasks program that works the way Outlook users expect.\n Mail with folders, rules, flags and categories; a calendar with recurring\n events; contacts and tasks. Talks to IMAP and SMTP servers and reads and writes\n .eml, .mbox, .ics and .vcf. Includes mailcraft-cli, a headless importer,\n exporter and command runner.",
-  "md5": "94a6ecd8639fda4abcf7521af1153f68",
-  "sha1": "06e055318f204a30048ec9f1c3990d0b21a6b1ca",
-  "sha256": "6c0197ce831b3246782ebea402ab7a6e945b2ce3983cfa7ff74b09356a305d7c",
-  "size": 44848806
- },
- "UCSLabs/mailcraft/releases/download/v0.16.0/mailcraft-0.16.0-linux-x86_64.deb": {
-  "control": "Package: mailcraft\nVersion: 0.16.0-1\nSection: mail\nPriority: optional\nArchitecture: amd64\nMaintainer: MailCraft maintainers <systems@ucscaregroup.co.uk>\nInstalled-Size: 125993\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, xdg-utils\nSuggests: gnome-keyring\nHomepage: https://github.com/UCSLabs/mailcraft\nDescription: Open-source, native mail, calendar, contacts and tasks program that works the way Outlook users expect.\n Mail with folders, rules, flags and categories; a calendar with recurring\n events; contacts and tasks. Talks to IMAP and SMTP servers and reads and writes\n .eml, .mbox, .ics and .vcf. Includes mailcraft-cli, a headless importer,\n exporter and command runner.",
-  "md5": "bcb409f2db73313ab05d9a6963e7d5a2",
-  "sha1": "168bb55bc9df6d7883b9769d77a225e66f6a3cd7",
-  "sha256": "1aa06cd1d9c51d02960d708cca5ebbb52550b7077858c5922a0230bb27eb933f",
-  "size": 46716658
- },
  "UCSLabs/mailcraft/releases/download/v0.17.0/mailcraft-0.17.0-linux-aarch64.deb": {
   "control": "Package: mailcraft\nVersion: 0.17.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: MailCraft maintainers <systems@ucscaregroup.co.uk>\nInstalled-Size: 132392\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, xdg-utils\nSuggests: gnome-keyring\nHomepage: https://github.com/UCSLabs/mailcraft\nDescription: Open-source, native mail, calendar, contacts and tasks program that works the way Outlook users expect.\n Mail with folders, rules, flags and categories; a calendar with recurring\n events; contacts and tasks. Talks to IMAP and SMTP servers and reads and writes\n .eml, .mbox, .ics and .vcf. Includes mailcraft-cli, a headless importer,\n exporter and command runner.",
   "md5": "058d2d8a209e3a94f3cf808f0a1e8524",
@@ -68,5 +54,19 @@
   "sha1": "f2882d46d705b594c4c1a955ab05e7899b345003",
   "sha256": "24f4607799edd18234e91781dcc64f674f6734e1d98d4e22ef8cb4c2bb931103",
   "size": 58118864
+ },
+ "UCSLabs/mailcraft/releases/download/v0.20.0/mailcraft-0.20.0-linux-aarch64.deb": {
+  "control": "Package: mailcraft\nVersion: 0.20.0-1\nSection: mail\nPriority: optional\nArchitecture: arm64\nMaintainer: MailCraft maintainers <systems@ucscaregroup.co.uk>\nInstalled-Size: 163330\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, xdg-utils\nSuggests: gnome-keyring\nHomepage: https://github.com/UCSLabs/mailcraft\nDescription: Open-source, native mail, calendar, contacts and tasks program that works the way Outlook users expect.\n Mail with folders, rules, flags and categories; a calendar with recurring\n events; contacts and tasks. Talks to IMAP and SMTP servers and reads and writes\n .eml, .mbox, .ics and .vcf. Includes mailcraft-cli, a headless importer,\n exporter and command runner.",
+  "md5": "4b936f059da6c6bb1a0d3456de98c723",
+  "sha1": "e8a6d9509839b7b1329b31a82425b0904c099d7d",
+  "sha256": "342563471f435496ca97753d73aed4c8052c3c0bdac403d4535f92fe692613d8",
+  "size": 63096806
+ },
+ "UCSLabs/mailcraft/releases/download/v0.20.0/mailcraft-0.20.0-linux-x86_64.deb": {
+  "control": "Package: mailcraft\nVersion: 0.20.0-1\nSection: mail\nPriority: optional\nArchitecture: amd64\nMaintainer: MailCraft maintainers <systems@ucscaregroup.co.uk>\nInstalled-Size: 180279\nDepends: libc6 (>= 2.35), libgcc-s1, libxkbcommon0, libxkbcommon-x11-0, libvulkan1 | libegl1\nRecommends: libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxrandr2, mesa-vulkan-drivers, xdg-desktop-portal, xdg-utils\nSuggests: gnome-keyring\nHomepage: https://github.com/UCSLabs/mailcraft\nDescription: Open-source, native mail, calendar, contacts and tasks program that works the way Outlook users expect.\n Mail with folders, rules, flags and categories; a calendar with recurring\n events; contacts and tasks. Talks to IMAP and SMTP servers and reads and writes\n .eml, .mbox, .ics and .vcf. Includes mailcraft-cli, a headless importer,\n exporter and command runner.",
+  "md5": "903cbaa32928d31fef7a09be36449ed7",
+  "sha1": "31573caff6f954edb6d7e709e3ae5dd3cb6eac14",
+  "sha256": "dffa501a9e6cfcd8da80b8c7487ca898a0afc0d0fb40909f6209d61dcb3b6c21",
+  "size": 65591740
  }
 }
