@@ -1,18 +1,4 @@
 {
- "linuxrrze/pixelplastik/releases/download/v0.1.2/pixelplastik_0.1.2.deb13_amd64.deb": {
-  "control": "Package: pixelplastik\nVersion: 0.1.2~deb13\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 33809\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
-  "md5": "b9e1206d02c9a91844b7c5f19fcf1b10",
-  "sha1": "4a8b5b10b7e1512fb11d0e0997e06de098051f8a",
-  "sha256": "d62835a9fbc9090976973710c2be4593c68c4681b3f2ab52a90af84b3c660c5f",
-  "size": 10201780
- },
- "linuxrrze/pixelplastik/releases/download/v0.1.2/pixelplastik_0.1.2.deb13_arm64.deb": {
-  "control": "Package: pixelplastik\nVersion: 0.1.2~deb13\nArchitecture: arm64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 30760\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
-  "md5": "f292b6dc12c3f1b946612304c53cd8af",
-  "sha1": "3e7dd3343e10905e0af87795d4f8c916bcb837f3",
-  "sha256": "551098120342af84d7d9d5406e52178267548567f1592edbc236dc6099e89f81",
-  "size": 9151044
- },
  "linuxrrze/pixelplastik/releases/download/v0.1.3/pixelplastik_0.1.3.deb13_amd64.deb": {
   "control": "Package: pixelplastik\nVersion: 0.1.3~deb13\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 33809\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
   "md5": "b6de3238d916fa0872911f65310a0585",
@@ -68,5 +54,19 @@
   "sha1": "bc7d3746d92172d1a3f1750a88a4d4f6c53954f6",
   "sha256": "9aca4c87212e4496a72e11ebf18f3df8d3bcf9b95a33a48fc24eb3ed06c98200",
   "size": 9217284
+ },
+ "linuxrrze/pixelplastik/releases/download/v0.1.7/pixelplastik_0.1.7.deb13_amd64.deb": {
+  "control": "Package: pixelplastik\nVersion: 0.1.7~deb13\nArchitecture: amd64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 34219\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
+  "md5": "2d64d946a445cde667ccb9dd8aef24b1",
+  "sha1": "73402b082c7773d0987307bd185212625b7a447e",
+  "sha256": "2ca79e26c4f53f40dc4da3986a4f05ef8983eb002b5fb1e2315e2e5735be2fcf",
+  "size": 10331600
+ },
+ "linuxrrze/pixelplastik/releases/download/v0.1.7/pixelplastik_0.1.7.deb13_arm64.deb": {
+  "control": "Package: pixelplastik\nVersion: 0.1.7~deb13\nArchitecture: arm64\nSection: graphics\nPriority: optional\nMaintainer: Marcel Ritter <marcel@linux-ng.de>\nInstalled-Size: 31145\nDepends: libc6 (>= 2.39), libfontconfig1 (>= 2.12.6), libwayland-client0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libxkbcommon-x11-0, libxkbcommon0\nRecommends: libvulkan1\nDescription: Makes textured 3D models from ordinary photos\n Turns a set of overlapping photos of an object or a place into a textured\n 3D model, and saves it as GLB, OBJ, PLY or STL. Works on the processor alone,\n without a graphics card and without sending the photos anywhere.",
+  "md5": "9ca1b3dcacbe9ce6c4c462fd0b1f1b46",
+  "sha1": "2d2e50c5ae126289cc2065e632e88d65290a448c",
+  "sha256": "23f6369e40f25e7f03bb70a8422c3023f00842dcfb28764eb92867e8430e3a17",
+  "size": 9216312
  }
 }
